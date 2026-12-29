@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "tiffin",
+    "name": "Tiffin",
     "slug": "tiffin",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -17,8 +17,10 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       }
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    }
+    "plugins": [
+      "expo-router",
+      "expo-secure-store"
+    ],
+    "scheme": "tiffin"
   }
 }
