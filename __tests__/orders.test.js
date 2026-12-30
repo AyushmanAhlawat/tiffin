@@ -1,6 +1,14 @@
+import { configureStore } from '@reduxjs/toolkit';
 import { submitOrder } from '../src/api/orderApi';
+import addressReducer from '../src/store/addressSlice';
+import authReducer from '../src/store/authSlice';
+import cartReducer from '../src/store/cartSlice';
+import ordersReducer, { placeOrder } from '../src/store/ordersSlice';
 
 jest.mock('../src/api/wait', () => ({ wait: () => Promise.resolve() }));
+jest.mock('@react-native-async-storage/async-storage', () =>
+  require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
+);
 
 const ADDRESS = { type: 'Home', house: 'Flat 402', area: 'Sector 18', landmark: '', city: 'Noida', pincode: '201301' };
 
@@ -49,4 +57,21 @@ test('dishes from two restaurants are refused', async () => {
     { productId: 'olc-margherita-pizza', quantity: 1 },
   ];
   await expect(submitOrder(orderRequest('request0004', { items }))).rejects.toThrow('one restaurant');
+});
+
+test('placing an order saves it and leaves the cart for Checkout to empty', async () => {
+  const store = configureStore({
+    reducer: { auth: authReducer, cart: cartReducer, address: addressReducer, orders: ordersReducer },
+    preloadedState: {
+      auth: { status: 'loggedIn', pending: null, user: { id: 'user-aarav' }, error: null },
+      cart: { quantities: { 'ptk-butter-chicken': 1 } },
+      address: { address: ADDRESS },
+    },
+  });
+
+  const result = await store.dispatch(placeOrder({ requestId: 'request0005', amount: 261 }));
+
+  expect(placeOrder.fulfilled.match(result)).toBe(true);
+  expect(store.getState().orders.list).toHaveLength(1);
+  expect(store.getState().cart.quantities).toEqual({ 'ptk-butter-chicken': 1 });
 });

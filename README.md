@@ -28,7 +28,7 @@ Tiffin is a practice food-ordering app for Android, built with React Native, Exp
 - Cart with the restaurant name, line totals and a bill: item total, offer discount, delivery fee, GST and amount to pay
 - Checkout with the delivery address, the dishes, the full bill and Cash on delivery, the only payment method
 - Order placed page, Your orders (newest first) and Order details
-- Profile with Edit profile (a new mobile number needs an OTP first), Delivery address, Photo credits, Terms of Service, Privacy Policy and Log out
+- Profile with Edit profile (a new mobile number needs an OTP first), Delivery address, Terms of Service, Privacy Policy and Log out
 - Google login shows "Google login is coming soon". It is the only button that is not finished
 
 ## Run it
@@ -39,7 +39,7 @@ Tiffin is a practice food-ordering app for Android, built with React Native, Exp
 
 ## Test it
 
-Run `npm test`. It runs 28 short Jest tests (with the `jest-expo` preset) in `__tests__/`:
+Run `npm test`. It runs 31 short Jest tests (with the `jest-expo` preset) in `__tests__/`:
 
 | File | What it checks |
 |---|---|
@@ -47,7 +47,8 @@ Run `npm test`. It runs 28 short Jest tests (with the `jest-expo` preset) in `__
 | `bill.test.js` | The bill table below, and the last day of the offer |
 | `cart.test.js` | Add, remove, the limit of 10, the one-restaurant rule and Replace |
 | `otp.test.js` | Right and wrong OTP, 5 wrong tries, 5-minute expiry, 30-second resend wait, unknown number |
-| `orders.test.js` | The server's own bill, a changed total, the same request id, two restaurants |
+| `orders.test.js` | The server's own bill, a changed total, the same request id, two restaurants, and that placing an order leaves the cart for Checkout to empty |
+| `photos.test.js` | No veg dish or pure veg restaurant shows a non-veg photo, and every food, restaurant and dish has a photo |
 
 The tests call plain functions and reducers, so they need no phone. The one-second wait of the pretend server is replaced with an instant one in the tests.
 
@@ -69,7 +70,7 @@ src/
   store/        Redux slices (auth, cart, favorites, filters, profile, address, orders), selectors,
                 the store and saved-data helpers (storage.js)
   api/          the pretend server: authApi.js for login, orderApi.js for orders, wait.js for its delay
-  data/         the restaurants, their dishes, the 16 foods of the food menu and the photo credits
+  data/         the restaurants, their dishes, and the 16 foods of the food menu
   utils/        small pure functions: validation, bill and offer, cart rules, order helpers, food menu,
                 price and date format, errors
   theme.js      all colours, fonts, spacing, sizes, corners, the shadow and the card style
@@ -105,6 +106,8 @@ docs/           README screenshots
 - The cart's restaurant is worked out from its first dish. The reducer refuses a dish from another restaurant, and Replace empties the cart and adds the new dish in one action.
 - The Veg switch is shared by Home and Search. It shows only pure veg restaurants, veg dishes, and foods that have a veg dish. Logout turns it off.
 - An order is a copy: id (such as `TF-7K3Q9P`), time, restaurant name, dish names, prices, quantities, the bill, payment method, status, and only the address type, area and city. Later changes to dishes or the address do not change it. At most 50 orders are kept for each account.
+- The order is saved first. Checkout then opens Order placed and empties the cart when the Checkout page closes, so the page never shows "Your cart is empty" while it slides away. If saving fails, the cart stays.
+- Restaurant ids never change, so a saved cart still works after a restaurant is renamed. Old orders keep the restaurant name they were placed with.
 - Logout clears the login, cart and favorites. Accounts, addresses and orders stay saved for each account on the phone.
 
 ## What is pretend
@@ -121,7 +124,9 @@ All colours live in `src/theme.js` and are named by their job. To change the loo
 
 ## Photos
 
-Food photos live in `assets/food/`. Dishes and restaurants without a matching photo show a sage tile with an emoji. The two hero images, the iced coffee and the matcha were created with ChatGPT (OpenAI). Every photo is credited in `assets/food/CREDITS.md` and on the Photo credits page (`src/data/photoCredits.js`). When you add or change a photo, update both.
+Food photos live in `assets/food/`. The heroes, the leaf drawings and most food photos were created with ChatGPT (OpenAI). The restaurant photo and three burrito photos were created with Gemini (Google). Momos, sushi and tiramisu are CC0 (public domain) photos. Every dish has a photo: a dish with no photo of its own uses another photo from the same restaurant, and a veg dish or a pure veg restaurant never shows a non-veg photo. `photos.test.js` checks both rules. Every picture is listed in `assets/food/CREDITS.md`; update it when you add or change one.
+
+All 10 restaurants share one photo for now. The food photos are small (about 500 to 600 pixels wide), so they look soft on the wide dish cards.
 
 ## What a real product would need
 

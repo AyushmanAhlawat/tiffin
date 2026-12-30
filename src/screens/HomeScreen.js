@@ -11,7 +11,7 @@ import SearchBar from '../components/SearchBar';
 import SectionTitle from '../components/SectionTitle';
 import VegSwitch from '../components/VegSwitch';
 import restaurants from '../data/restaurants';
-import { colors, sizes, spacing } from '../theme';
+import { colors, spacing } from '../theme';
 
 export default function HomeScreen() {
   const vegOnly = useSelector((state) => state.filters.vegOnly);
@@ -63,7 +63,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.tiny,
-    marginTop: -(sizes.button / 2),
     paddingHorizontal: spacing.medium,
   },
   restaurantList: { gap: spacing.medium, paddingHorizontal: spacing.medium },

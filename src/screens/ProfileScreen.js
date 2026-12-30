@@ -12,7 +12,6 @@ const menuItems = [
   { icon: 'receipt-outline', title: 'Your orders', href: '/orders' },
   { icon: 'location-outline', title: 'Delivery address', href: '/address' },
   { icon: 'heart-outline', title: 'Favorites', href: '/favorites' },
-  { icon: 'images-outline', title: 'Photo credits', href: '/credits' },
   { icon: 'document-text-outline', title: 'Terms of Service', href: '/terms' },
   { icon: 'shield-checkmark-outline', title: 'Privacy Policy', href: '/privacy' },
 ];

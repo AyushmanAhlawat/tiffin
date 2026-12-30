@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useDispatch, useSelector } from 'react-redux';
@@ -14,6 +14,7 @@ import PrimaryButton from '../components/PrimaryButton';
 import ScreenHeader from '../components/ScreenHeader';
 import TextLink from '../components/TextLink';
 import { selectBill, selectCartLines, selectCartRestaurant } from '../store/cartSelectors';
+import { emptyCart } from '../store/cartSlice';
 import { clearOrderError, placeOrder } from '../store/ordersSlice';
 import { cardStyle, colors, fonts, fontSize, radius, sizes, spacing } from '../theme';
 import { formatPrice } from '../utils/format';
@@ -27,10 +28,14 @@ export default function CheckoutScreen() {
   const address = useSelector((state) => state.address.address);
   const { status, error } = useSelector((state) => state.orders);
   const [requestId] = useState(createRequestId);
+  const isOrderPlaced = useRef(false);
   const isPlacing = status === 'placing';
 
   useEffect(() => {
-    return () => dispatch(clearOrderError());
+    return () => {
+      dispatch(clearOrderError());
+      if (isOrderPlaced.current) dispatch(emptyCart());
+    };
   }, [dispatch]);
 
   function openAddress() {
@@ -41,6 +46,7 @@ export default function CheckoutScreen() {
     const result = await dispatch(placeOrder({ requestId, amount: bill.toPay }));
 
     if (placeOrder.fulfilled.match(result)) {
+      isOrderPlaced.current = true;
       router.dismissTo('/home');
       router.push({ pathname: '/order-placed/[id]', params: { id: result.payload.order.id } });
     }

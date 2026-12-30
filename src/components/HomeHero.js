@@ -60,7 +60,7 @@ export default function HomeHero({ onExplore }) {
           </View>
         )}
         <View style={styles.explore}>
-          <PrimaryButton title="Explore Menu" icon="arrow-forward" onPress={onExplore} />
+          <PrimaryButton title="Explore Menu" onPress={onExplore} />
         </View>
       </View>
     </View>
@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     gap: spacing.small,
     paddingHorizontal: spacing.large,
-    paddingBottom: sizes.button / 2 + spacing.medium,
+    paddingBottom: '18%',
   },
   topRow: { alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', gap: spacing.small, marginBottom: spacing.medium },
   address: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.small, minHeight: sizes.touch },

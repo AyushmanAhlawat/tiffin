@@ -5,5 +5,5 @@ export default function HeroPhoto({ source }) {
 }
 
 const styles = StyleSheet.create({
-  photo: { position: 'absolute', left: 0, bottom: 0, width: '100%', aspectRatio: 1, minHeight: '100%' },
+  photo: { position: 'absolute', left: 0, bottom: 0, width: '100%', height: 'auto', aspectRatio: 1, minHeight: '100%' },
 });

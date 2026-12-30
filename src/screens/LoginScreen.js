@@ -53,58 +53,59 @@ export default function LoginScreen() {
       >
         <LoginHero />
 
-        <View>
+        <View style={styles.headingRow}>
           <Image source={require('../../assets/leaf-left.png')} style={styles.leafLeft} />
+          <Text style={styles.heading} accessibilityRole="header">
+            Good Food. Better Mood.
+          </Text>
           <Image source={require('../../assets/leaf-right.png')} style={styles.leafRight} />
-          <View style={styles.form}>
-            <Text style={styles.heading} accessibilityRole="header">
-              Good Food. Better Mood.
-            </Text>
-            <Text style={styles.intro}>
-              Enter your mobile number to get started and explore delicious food near you.
-            </Text>
-            <PhoneInput
-              value={phone}
-              onChange={handlePhoneChange}
-              onBlur={() => setIsPhoneTouched(true)}
-              error={phoneError || serverPhoneError}
-              returnKeyType="done"
-              onSubmitEditing={handleContinue}
-            />
-            {error?.code === 'noAccount' && <TextLink title="Create an account" onPress={openRegister} />}
-            <PrimaryButton
-              title="Continue"
-              icon="arrow-forward"
-              onPress={handleContinue}
-              disabled={!isValidPhone(phone)}
-              loading={status === 'sending'}
-            />
-            <ErrorText message={error && !error.field ? error.message : ''} centered />
+        </View>
 
-            <View style={styles.orRow}>
-              <View style={styles.orLine} />
-              <Text style={styles.orText}>OR</Text>
-              <View style={styles.orLine} />
-            </View>
-            <GoogleButton onPress={() => setIsGoogleNoticeVisible(true)} />
-            {isGoogleNoticeVisible && (
-              <Text style={styles.smallText} accessibilityLiveRegion="polite">
-                Google login is coming soon
-              </Text>
-            )}
+        <View style={styles.form}>
+          <Text style={styles.intro}>
+            Enter your mobile number to get started and explore delicious food near you.
+          </Text>
+          <PhoneInput
+            value={phone}
+            onChange={handlePhoneChange}
+            onBlur={() => setIsPhoneTouched(true)}
+            error={phoneError || serverPhoneError}
+            returnKeyType="done"
+            onSubmitEditing={handleContinue}
+          />
+          {error?.code === 'noAccount' && <TextLink title="Create an account" onPress={openRegister} />}
+          <PrimaryButton
+            title="Continue"
+            icon="arrow-forward"
+            onPress={handleContinue}
+            disabled={!isValidPhone(phone)}
+            loading={status === 'sending'}
+          />
+          <ErrorText message={error && !error.field ? error.message : ''} centered />
 
+          <View style={styles.orRow}>
+            <View style={styles.orLine} />
+            <Text style={styles.orText}>OR</Text>
+            <View style={styles.orLine} />
+          </View>
+          <GoogleButton onPress={() => setIsGoogleNoticeVisible(true)} />
+          {isGoogleNoticeVisible && (
+            <Text style={styles.smallText} accessibilityLiveRegion="polite">
+              Google login is coming soon
+            </Text>
+          )}
+
+          <View style={styles.row}>
+            <Text style={styles.smallText}>New to Tiffin?</Text>
+            <TextLink title="Register" onPress={openRegister} />
+          </View>
+
+          <View>
+            <Text style={styles.smallText}>By continuing, you agree to our</Text>
             <View style={styles.row}>
-              <Text style={styles.smallText}>New to Tiffin?</Text>
-              <TextLink title="Register" onPress={openRegister} />
-            </View>
-
-            <View>
-              <Text style={styles.smallText}>By continuing, you agree to our</Text>
-              <View style={styles.row}>
-                <TextLink title="Terms of Service" onPress={() => router.push('/terms')} />
-                <Text style={styles.smallText}>and</Text>
-                <TextLink title="Privacy Policy" onPress={() => router.push('/privacy')} />
-              </View>
+              <TextLink title="Terms of Service" onPress={() => router.push('/terms')} />
+              <Text style={styles.smallText}>and</Text>
+              <TextLink title="Privacy Policy" onPress={() => router.push('/privacy')} />
             </View>
           </View>
         </View>
@@ -116,10 +117,11 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { flexGrow: 1 },
-  leafLeft: { position: 'absolute', left: 0, top: 0, height: sizes.leaf, aspectRatio: 184 / 260 },
-  leafRight: { position: 'absolute', right: 0, top: spacing.small, height: sizes.leaf, aspectRatio: 122 / 230 },
+  headingRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.small, marginBottom: spacing.small },
+  leafLeft: { width: (sizes.leaf * 184) / 260, height: sizes.leaf },
+  leafRight: { width: (sizes.leaf * 122) / 230, height: sizes.leaf },
   form: { paddingHorizontal: spacing.large, gap: spacing.small },
-  heading: { fontSize: fontSize.heading, fontFamily: fonts.bold, color: colors.text, textAlign: 'center' },
+  heading: { flex: 1, fontSize: fontSize.heading, fontFamily: fonts.bold, color: colors.text, textAlign: 'center' },
   intro: { fontSize: fontSize.body, fontFamily: fonts.regular, color: colors.text, textAlign: 'center' },
   orRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.medium },
   orLine: { flex: 1, height: 1, backgroundColor: colors.textLight },

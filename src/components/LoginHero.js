@@ -10,7 +10,7 @@ export default function LoginHero() {
   return (
     <View style={styles.hero}>
       <HeroPhoto source={require('../../assets/food/hero-login.jpg')} />
-      <View style={[styles.content, { paddingTop: insets.top + spacing.medium }]}>
+      <View style={[styles.content, { paddingTop: insets.top + spacing.small }]}>
         <Logo />
         <Text style={styles.title} accessibilityRole="header">
           Cravings made easy
@@ -29,18 +29,17 @@ const styles = StyleSheet.create({
   content: {
     gap: spacing.small,
     paddingHorizontal: spacing.large,
-    paddingBottom: sizes.heroCurveEdge,
+    paddingBottom: '15%',
   },
   title: {
     maxWidth: '55%',
-    marginTop: spacing.small,
     fontSize: fontSize.handwritten,
     lineHeight: fontSize.handwritten,
     fontFamily: fonts.handwritten,
     color: colors.onPrimary,
     transform: [{ rotate: '-4deg' }],
   },
-  text: { maxWidth: '50%', fontSize: fontSize.body, fontFamily: fonts.regular, color: colors.onPrimary },
+  text: { maxWidth: '50%', fontSize: fontSize.small, fontFamily: fonts.regular, color: colors.onPrimary },
   curve: {
     position: 'absolute',
     left: '50%',

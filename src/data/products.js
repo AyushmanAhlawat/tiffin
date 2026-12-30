@@ -9,7 +9,7 @@ const products = [
     isVeg: false,
     category: 'Curries',
     foodId: null,
-    image: { emoji: '🥘' },
+    image: require('../../assets/food/butter-chicken.jpg'),
   },
   {
     id: 'ptk-paneer-butter-masala',
@@ -21,7 +21,7 @@ const products = [
     isVeg: true,
     category: 'Curries',
     foodId: null,
-    image: { emoji: '🍲' },
+    image: require('../../assets/food/paneer-butter-masala.jpg'),
   },
   {
     id: 'ptk-dal-makhani',
@@ -33,7 +33,7 @@ const products = [
     isVeg: true,
     category: 'Curries',
     foodId: null,
-    image: { emoji: '🫘' },
+    image: require('../../assets/food/paneer-butter-masala.jpg'),
   },
   {
     id: 'ptk-mutton-rogan-josh',
@@ -45,7 +45,7 @@ const products = [
     isVeg: false,
     category: 'Curries',
     foodId: null,
-    image: { emoji: '🍖' },
+    image: require('../../assets/food/butter-chicken.jpg'),
   },
   {
     id: 'ptk-butter-naan',
@@ -57,7 +57,7 @@ const products = [
     isVeg: true,
     category: 'Breads',
     foodId: null,
-    image: { emoji: '🫓' },
+    image: require('../../assets/food/garlic-naan.jpg'),
   },
   {
     id: 'ptk-garlic-naan',
@@ -69,7 +69,7 @@ const products = [
     isVeg: true,
     category: 'Breads',
     foodId: null,
-    image: { emoji: '🧄' },
+    image: require('../../assets/food/garlic-naan.jpg'),
   },
   {
     id: 'ptk-laccha-paratha',
@@ -81,7 +81,7 @@ const products = [
     isVeg: true,
     category: 'Breads',
     foodId: null,
-    image: { emoji: '🫓' },
+    image: require('../../assets/food/garlic-naan.jpg'),
   },
   {
     id: 'ptk-chicken-dum-biryani',
@@ -93,7 +93,7 @@ const products = [
     isVeg: false,
     category: 'Biryani',
     foodId: 'biryani',
-    image: { emoji: '🍗' },
+    image: require('../../assets/food/chicken-biryani.jpg'),
   },
   {
     id: 'ptk-mutton-biryani',
@@ -105,7 +105,7 @@ const products = [
     isVeg: false,
     category: 'Biryani',
     foodId: 'biryani',
-    image: { emoji: '🍖' },
+    image: require('../../assets/food/chicken-biryani.jpg'),
   },
   {
     id: 'ptk-veg-dum-biryani',
@@ -117,7 +117,7 @@ const products = [
     isVeg: true,
     category: 'Biryani',
     foodId: 'biryani',
-    image: { emoji: '🍛' },
+    image: require('../../assets/food/veg-biryani.jpg'),
   },
   {
     id: 'mih-masala-dosa',
@@ -165,7 +165,7 @@ const products = [
     isVeg: true,
     category: 'Dosa',
     foodId: 'dosa',
-    image: { emoji: '🥞' },
+    image: require('../../assets/food/masala-dosa.jpg'),
   },
   {
     id: 'mih-idli-sambar',
@@ -177,7 +177,7 @@ const products = [
     isVeg: true,
     category: 'Idli & Vada',
     foodId: 'idli',
-    image: require('../../assets/food/idli-sambar.jpg'),
+    image: require('../../assets/food/idli.jpg'),
   },
   {
     id: 'mih-ghee-podi-idli',
@@ -189,7 +189,7 @@ const products = [
     isVeg: true,
     category: 'Idli & Vada',
     foodId: 'idli',
-    image: { emoji: '🍘' },
+    image: require('../../assets/food/idli.jpg'),
   },
   {
     id: 'mih-medu-vada',
@@ -201,7 +201,7 @@ const products = [
     isVeg: true,
     category: 'Idli & Vada',
     foodId: null,
-    image: { emoji: '🍩' },
+    image: require('../../assets/food/idli.jpg'),
   },
   {
     id: 'mih-sambar-vada',
@@ -213,7 +213,7 @@ const products = [
     isVeg: true,
     category: 'Idli & Vada',
     foodId: null,
-    image: { emoji: '🥣' },
+    image: require('../../assets/food/idli.jpg'),
   },
   {
     id: 'mih-onion-uttapam',
@@ -225,7 +225,7 @@ const products = [
     isVeg: true,
     category: 'Uttapam',
     foodId: null,
-    image: { emoji: '🥞' },
+    image: require('../../assets/food/masala-dosa.jpg'),
   },
   {
     id: 'mih-tomato-chilli-uttapam',
@@ -237,7 +237,7 @@ const products = [
     isVeg: true,
     category: 'Uttapam',
     foodId: null,
-    image: { emoji: '🍅' },
+    image: require('../../assets/food/masala-dosa.jpg'),
   },
   {
     id: 'cmg-pani-puri',
@@ -249,7 +249,7 @@ const products = [
     isVeg: true,
     category: 'Chaat',
     foodId: null,
-    image: { emoji: '🥣' },
+    image: require('../../assets/food/chole-bhature.jpg'),
   },
   {
     id: 'cmg-papdi-chaat',
@@ -261,7 +261,7 @@ const products = [
     isVeg: true,
     category: 'Chaat',
     foodId: null,
-    image: { emoji: '🥣' },
+    image: require('../../assets/food/chole-bhature.jpg'),
   },
   {
     id: 'cmg-chole-bhature',
@@ -297,7 +297,7 @@ const products = [
     isVeg: true,
     category: 'Sweets',
     foodId: 'sweets',
-    image: { emoji: '🍡' },
+    image: require('../../assets/food/kaju-katli.jpg'),
   },
   {
     id: 'cmg-rasmalai',
@@ -309,7 +309,7 @@ const products = [
     isVeg: true,
     category: 'Sweets',
     foodId: 'sweets',
-    image: { emoji: '🍮' },
+    image: require('../../assets/food/kaju-katli.jpg'),
   },
   {
     id: 'cmg-masala-dosa',
@@ -333,7 +333,7 @@ const products = [
     isVeg: true,
     category: 'South Indian',
     foodId: 'idli',
-    image: { emoji: '🍘' },
+    image: require('../../assets/food/idli.jpg'),
   },
   {
     id: 'cmg-veg-hakka-noodles',
@@ -357,7 +357,7 @@ const products = [
     isVeg: true,
     category: 'Chinese',
     foodId: null,
-    image: { emoji: '🥢' },
+    image: require('../../assets/food/hakka-noodles.jpg'),
   },
   {
     id: 'olc-margherita-pizza',
@@ -381,7 +381,7 @@ const products = [
     isVeg: true,
     category: 'Pizza',
     foodId: 'pizza',
-    image: { emoji: '🍕' },
+    image: require('../../assets/food/margherita-pizza.jpg'),
   },
   {
     id: 'olc-chicken-pepperoni-pizza',
@@ -393,7 +393,7 @@ const products = [
     isVeg: false,
     category: 'Pizza',
     foodId: 'pizza',
-    image: { emoji: '🍕' },
+    image: require('../../assets/food/margherita-pizza.jpg'),
   },
   {
     id: 'olc-penne-arrabbiata',
@@ -405,7 +405,7 @@ const products = [
     isVeg: true,
     category: 'Pasta',
     foodId: 'pasta',
-    image: { emoji: '🍝' },
+    image: require('../../assets/food/penne-pasta.jpg'),
   },
   {
     id: 'olc-aglio-olio',
@@ -417,7 +417,7 @@ const products = [
     isVeg: true,
     category: 'Pasta',
     foodId: 'pasta',
-    image: { emoji: '🍝' },
+    image: require('../../assets/food/penne-pasta.jpg'),
   },
   {
     id: 'olc-creamy-alfredo-pasta',
@@ -429,7 +429,7 @@ const products = [
     isVeg: true,
     category: 'Pasta',
     foodId: 'pasta',
-    image: { emoji: '🍝' },
+    image: require('../../assets/food/penne-pasta.jpg'),
   },
   {
     id: 'olc-cappuccino',
@@ -441,7 +441,7 @@ const products = [
     isVeg: true,
     category: 'Drinks',
     foodId: 'coffee',
-    image: { emoji: '☕' },
+    image: require('../../assets/food/iced-coffee.jpg'),
   },
   {
     id: 'olc-vietnamese-iced-coffee',
@@ -501,7 +501,7 @@ const products = [
     isVeg: false,
     category: 'Noodles',
     foodId: 'noodles',
-    image: { emoji: '🍜' },
+    image: require('../../assets/food/hakka-noodles.jpg'),
   },
   {
     id: 'jbk-schezwan-veg-noodles',
@@ -525,7 +525,7 @@ const products = [
     isVeg: true,
     category: 'Fried Rice',
     foodId: null,
-    image: { emoji: '🍚' },
+    image: require('../../assets/food/fried-rice.jpg'),
   },
   {
     id: 'jbk-egg-fried-rice',
@@ -537,7 +537,7 @@ const products = [
     isVeg: false,
     category: 'Fried Rice',
     foodId: null,
-    image: { emoji: '🍳' },
+    image: require('../../assets/food/fried-rice.jpg'),
   },
   {
     id: 'jbk-chicken-schezwan-rice',
@@ -549,7 +549,7 @@ const products = [
     isVeg: false,
     category: 'Fried Rice',
     foodId: null,
-    image: { emoji: '🍚' },
+    image: require('../../assets/food/fried-rice.jpg'),
   },
   {
     id: 'jbk-veg-steamed-momos',
@@ -573,7 +573,7 @@ const products = [
     isVeg: false,
     category: 'Momos',
     foodId: 'momos',
-    image: { emoji: '🥟' },
+    image: require('../../assets/food/veg-momos.jpg'),
   },
   {
     id: 'jbk-paneer-fried-momos',
@@ -585,7 +585,7 @@ const products = [
     isVeg: true,
     category: 'Momos',
     foodId: 'momos',
-    image: { emoji: '🥟' },
+    image: require('../../assets/food/veg-momos.jpg'),
   },
   {
     id: 'jbk-chicken-kurkure-momos',
@@ -597,7 +597,7 @@ const products = [
     isVeg: false,
     category: 'Momos',
     foodId: 'momos',
-    image: { emoji: '🥟' },
+    image: require('../../assets/food/veg-momos.jpg'),
   },
   {
     id: 'cmt-bean-cheese-tacos',
@@ -609,7 +609,7 @@ const products = [
     isVeg: true,
     category: 'Tacos',
     foodId: 'tacos',
-    image: { emoji: '🌮' },
+    image: require('../../assets/food/veg-tacos.jpg'),
   },
   {
     id: 'cmt-chicken-tinga-tacos',
@@ -621,7 +621,7 @@ const products = [
     isVeg: false,
     category: 'Tacos',
     foodId: 'tacos',
-    image: { emoji: '🌮' },
+    image: require('../../assets/food/veg-tacos.jpg'),
   },
   {
     id: 'cmt-paneer-tikka-tacos',
@@ -633,7 +633,7 @@ const products = [
     isVeg: true,
     category: 'Tacos',
     foodId: 'tacos',
-    image: { emoji: '🌮' },
+    image: require('../../assets/food/veg-tacos.jpg'),
   },
   {
     id: 'cmt-veg-burrito',
@@ -645,7 +645,7 @@ const products = [
     isVeg: true,
     category: 'Burritos',
     foodId: null,
-    image: { emoji: '🌯' },
+    image: require('../../assets/food/veg-burrito.jpg'),
   },
   {
     id: 'cmt-chicken-burrito',
@@ -657,7 +657,7 @@ const products = [
     isVeg: false,
     category: 'Burritos',
     foodId: null,
-    image: { emoji: '🌯' },
+    image: require('../../assets/food/burrito.jpg'),
   },
   {
     id: 'cmt-rajma-burrito-bowl',
@@ -669,7 +669,7 @@ const products = [
     isVeg: true,
     category: 'Burritos',
     foodId: null,
-    image: { emoji: '🥗' },
+    image: require('../../assets/food/rajma-burrito-bowl.jpg'),
   },
   {
     id: 'cmt-chicken-burrito-bowl',
@@ -681,7 +681,7 @@ const products = [
     isVeg: false,
     category: 'Burritos',
     foodId: null,
-    image: { emoji: '🥗' },
+    image: require('../../assets/food/burrito-bowl.jpg'),
   },
   {
     id: 'cmt-nachos-salsa',
@@ -693,7 +693,7 @@ const products = [
     isVeg: true,
     category: 'Nachos',
     foodId: null,
-    image: { emoji: '🌽' },
+    image: require('../../assets/food/nachos.jpg'),
   },
   {
     id: 'cmt-loaded-cheese-nachos',
@@ -705,7 +705,7 @@ const products = [
     isVeg: true,
     category: 'Nachos',
     foodId: null,
-    image: { emoji: '🧀' },
+    image: require('../../assets/food/nachos.jpg'),
   },
   {
     id: 'cmt-chicken-nachos',
@@ -717,7 +717,7 @@ const products = [
     isVeg: false,
     category: 'Nachos',
     foodId: null,
-    image: { emoji: '🌽' },
+    image: require('../../assets/food/nachos.jpg'),
   },
   {
     id: 'bbd-classic-veg-burger',
@@ -729,7 +729,7 @@ const products = [
     isVeg: true,
     category: 'Burgers',
     foodId: 'burger',
-    image: { emoji: '🍔' },
+    image: require('../../assets/food/burger.jpg'),
   },
   {
     id: 'bbd-crispy-chicken-burger',
@@ -741,7 +741,7 @@ const products = [
     isVeg: false,
     category: 'Burgers',
     foodId: 'burger',
-    image: { emoji: '🍔' },
+    image: require('../../assets/food/burger.jpg'),
   },
   {
     id: 'bbd-double-smash-burger',
@@ -753,7 +753,7 @@ const products = [
     isVeg: false,
     category: 'Burgers',
     foodId: 'burger',
-    image: { emoji: '🍔' },
+    image: require('../../assets/food/burger.jpg'),
   },
   {
     id: 'bbd-paneer-crunch-burger',
@@ -765,7 +765,7 @@ const products = [
     isVeg: true,
     category: 'Burgers',
     foodId: 'burger',
-    image: { emoji: '🍔' },
+    image: require('../../assets/food/burger.jpg'),
   },
   {
     id: 'bbd-mushroom-swiss-burger',
@@ -777,7 +777,7 @@ const products = [
     isVeg: true,
     category: 'Burgers',
     foodId: 'burger',
-    image: { emoji: '🍔' },
+    image: require('../../assets/food/burger.jpg'),
   },
   {
     id: 'bbd-salted-fries',
@@ -789,7 +789,7 @@ const products = [
     isVeg: true,
     category: 'Fries',
     foodId: null,
-    image: { emoji: '🍟' },
+    image: require('../../assets/food/fries.jpg'),
   },
   {
     id: 'bbd-peri-peri-fries',
@@ -801,7 +801,7 @@ const products = [
     isVeg: true,
     category: 'Fries',
     foodId: null,
-    image: { emoji: '🍟' },
+    image: require('../../assets/food/fries.jpg'),
   },
   {
     id: 'bbd-cheesy-loaded-fries',
@@ -813,7 +813,7 @@ const products = [
     isVeg: true,
     category: 'Fries',
     foodId: null,
-    image: { emoji: '🍟' },
+    image: require('../../assets/food/fries.jpg'),
   },
   {
     id: 'bbd-chocolate-shake',
@@ -825,7 +825,7 @@ const products = [
     isVeg: true,
     category: 'Shakes',
     foodId: null,
-    image: { emoji: '🥤' },
+    image: require('../../assets/food/chocolate-shake.jpg'),
   },
   {
     id: 'bbd-strawberry-shake',
@@ -837,7 +837,7 @@ const products = [
     isVeg: true,
     category: 'Shakes',
     foodId: null,
-    image: { emoji: '🥤' },
+    image: require('../../assets/food/chocolate-shake.jpg'),
   },
   {
     id: 'hrh-avocado-maki',
@@ -873,7 +873,7 @@ const products = [
     isVeg: false,
     category: 'Sushi',
     foodId: 'sushi',
-    image: { emoji: '🍣' },
+    image: require('../../assets/food/veg-maki.jpg'),
   },
   {
     id: 'hrh-spicy-tuna-roll',
@@ -885,7 +885,7 @@ const products = [
     isVeg: false,
     category: 'Sushi',
     foodId: 'sushi',
-    image: { emoji: '🍣' },
+    image: require('../../assets/food/veg-maki.jpg'),
   },
   {
     id: 'hrh-chicken-shoyu-ramen',
@@ -897,7 +897,7 @@ const products = [
     isVeg: false,
     category: 'Ramen',
     foodId: null,
-    image: { emoji: '🍜' },
+    image: require('../../assets/food/ramen.jpg'),
   },
   {
     id: 'hrh-miso-veg-ramen',
@@ -909,7 +909,7 @@ const products = [
     isVeg: true,
     category: 'Ramen',
     foodId: null,
-    image: { emoji: '🍜' },
+    image: require('../../assets/food/veg-maki.jpg'),
   },
   {
     id: 'hrh-spicy-chicken-ramen',
@@ -921,7 +921,7 @@ const products = [
     isVeg: false,
     category: 'Ramen',
     foodId: null,
-    image: { emoji: '🍜' },
+    image: require('../../assets/food/ramen.jpg'),
   },
   {
     id: 'hrh-chicken-teriyaki-bento',
@@ -933,7 +933,7 @@ const products = [
     isVeg: false,
     category: 'Bento',
     foodId: null,
-    image: { emoji: '🍱' },
+    image: require('../../assets/food/ramen.jpg'),
   },
   {
     id: 'hrh-tofu-katsu-bento',
@@ -945,7 +945,7 @@ const products = [
     isVeg: true,
     category: 'Bento',
     foodId: null,
-    image: { emoji: '🍱' },
+    image: require('../../assets/food/veg-maki.jpg'),
   },
   {
     id: 'hrh-salmon-bento',
@@ -957,7 +957,7 @@ const products = [
     isVeg: false,
     category: 'Bento',
     foodId: null,
-    image: { emoji: '🍱' },
+    image: require('../../assets/food/veg-maki.jpg'),
   },
   {
     id: 'zgh-chicken-shawarma-roll',
@@ -969,7 +969,7 @@ const products = [
     isVeg: false,
     category: 'Shawarma',
     foodId: 'shawarma',
-    image: { emoji: '🌯' },
+    image: require('../../assets/food/chicken-shawarma.jpg'),
   },
   {
     id: 'zgh-chicken-shawarma-plate',
@@ -981,7 +981,7 @@ const products = [
     isVeg: false,
     category: 'Shawarma',
     foodId: 'shawarma',
-    image: { emoji: '🥙' },
+    image: require('../../assets/food/chicken-shawarma.jpg'),
   },
   {
     id: 'zgh-lamb-shawarma-roll',
@@ -993,7 +993,7 @@ const products = [
     isVeg: false,
     category: 'Shawarma',
     foodId: 'shawarma',
-    image: { emoji: '🌯' },
+    image: require('../../assets/food/chicken-shawarma.jpg'),
   },
   {
     id: 'zgh-falafel-wrap',
@@ -1005,7 +1005,7 @@ const products = [
     isVeg: true,
     category: 'Falafel',
     foodId: null,
-    image: { emoji: '🧆' },
+    image: require('../../assets/food/falafel.jpg'),
   },
   {
     id: 'zgh-falafel-plate',
@@ -1017,7 +1017,7 @@ const products = [
     isVeg: true,
     category: 'Falafel',
     foodId: null,
-    image: { emoji: '🧆' },
+    image: require('../../assets/food/falafel.jpg'),
   },
   {
     id: 'zgh-falafel-tahini',
@@ -1029,7 +1029,7 @@ const products = [
     isVeg: true,
     category: 'Falafel',
     foodId: null,
-    image: { emoji: '🧆' },
+    image: require('../../assets/food/falafel.jpg'),
   },
   {
     id: 'zgh-classic-hummus',
@@ -1041,7 +1041,7 @@ const products = [
     isVeg: true,
     category: 'Hummus & Sides',
     foodId: null,
-    image: { emoji: '🫓' },
+    image: require('../../assets/food/hummus.jpg'),
   },
   {
     id: 'zgh-beiruti-hummus',
@@ -1053,7 +1053,7 @@ const products = [
     isVeg: true,
     category: 'Hummus & Sides',
     foodId: null,
-    image: { emoji: '🫓' },
+    image: require('../../assets/food/hummus.jpg'),
   },
   {
     id: 'zgh-chicken-hummus',
@@ -1065,7 +1065,7 @@ const products = [
     isVeg: false,
     category: 'Hummus & Sides',
     foodId: null,
-    image: { emoji: '🥙' },
+    image: require('../../assets/food/hummus.jpg'),
   },
   {
     id: 'zgh-baba-ganoush',
@@ -1077,7 +1077,7 @@ const products = [
     isVeg: true,
     category: 'Hummus & Sides',
     foodId: null,
-    image: { emoji: '🍆' },
+    image: require('../../assets/food/hummus.jpg'),
   },
   {
     id: 'bcb-chocolate-truffle-cake',
@@ -1101,7 +1101,7 @@ const products = [
     isVeg: true,
     category: 'Cakes',
     foodId: 'cake',
-    image: { emoji: '🎂' },
+    image: require('../../assets/food/chocolate-cake.jpg'),
   },
   {
     id: 'bcb-red-velvet-cake',
@@ -1113,7 +1113,7 @@ const products = [
     isVeg: true,
     category: 'Cakes',
     foodId: 'cake',
-    image: { emoji: '🎂' },
+    image: require('../../assets/food/chocolate-cake.jpg'),
   },
   {
     id: 'bcb-truffle-pastry',
@@ -1137,7 +1137,7 @@ const products = [
     isVeg: true,
     category: 'Pastries',
     foodId: 'cake',
-    image: { emoji: '🍰' },
+    image: require('../../assets/food/chocolate-cake.jpg'),
   },
   {
     id: 'bcb-blueberry-cheesecake',
@@ -1149,7 +1149,7 @@ const products = [
     isVeg: true,
     category: 'Pastries',
     foodId: 'cake',
-    image: { emoji: '🍰' },
+    image: require('../../assets/food/chocolate-cake.jpg'),
   },
   {
     id: 'bcb-choco-lava-cake',
@@ -1161,7 +1161,7 @@ const products = [
     isVeg: true,
     category: 'Pastries',
     foodId: 'cake',
-    image: { emoji: '🧁' },
+    image: require('../../assets/food/chocolate-cake.jpg'),
   },
   {
     id: 'bcb-belgian-chocolate-waffle',
@@ -1173,7 +1173,7 @@ const products = [
     isVeg: true,
     category: 'Waffles',
     foodId: null,
-    image: { emoji: '🧇' },
+    image: require('../../assets/food/chocolate-cake.jpg'),
   },
   {
     id: 'bcb-hazelnut-banana-waffle',
@@ -1185,7 +1185,7 @@ const products = [
     isVeg: true,
     category: 'Waffles',
     foodId: null,
-    image: { emoji: '🧇' },
+    image: require('../../assets/food/chocolate-cake.jpg'),
   },
   {
     id: 'bcb-maple-butter-waffle',
@@ -1197,7 +1197,7 @@ const products = [
     isVeg: true,
     category: 'Waffles',
     foodId: null,
-    image: { emoji: '🧇' },
+    image: require('../../assets/food/chocolate-cake.jpg'),
   },
 ];
 

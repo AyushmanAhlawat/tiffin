@@ -2,7 +2,6 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { submitOrder } from '../api/orderApi';
 import { friendlyError, toFriendlyError } from '../utils/errors';
 import { addOrder, CASH_ON_DELIVERY, toOrderItems } from '../utils/order';
-import { emptyCart } from './cartSlice';
 import { readSavedOrders, writeSavedOrders } from './storage';
 
 const initialState = { list: [], status: 'idle', error: null };
@@ -25,7 +24,7 @@ export const loadOrders = createAsyncThunk('orders/loadOrders', async (userId) =
 
 export const placeOrder = createAsyncThunk(
   'orders/placeOrder',
-  async ({ requestId, amount }, { dispatch, getState, rejectWithValue }) => {
+  async ({ requestId, amount }, { getState, rejectWithValue }) => {
     const { auth, cart, address, orders } = getState();
 
     try {
@@ -39,7 +38,6 @@ export const placeOrder = createAsyncThunk(
       });
       const list = addOrder(orders.list, order);
       await saveOrders(auth.user.id, list);
-      dispatch(emptyCart());
       return { order, list };
     } catch (error) {
       return rejectWithValue(toFriendlyError(error));

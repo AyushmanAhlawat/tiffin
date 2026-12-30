@@ -30,9 +30,8 @@ export const fontSize = {
   large: 19,
   heading: 22,
   title: 28,
-  handwritten: 42,
+  handwritten: 38,
   otpDigit: 22,
-  emojiSmall: 32,
   emojiLarge: 56,
 };
 
@@ -75,5 +74,5 @@ export const sizes = {
   successIcon: 56,
   heroCurve: 800,
   heroCurveEdge: 48,
-  leaf: 64,
+  leaf: 32,
 };
