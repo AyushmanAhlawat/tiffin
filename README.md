@@ -1,6 +1,6 @@
 # Tiffin
 
-Tiffin is a practice food-ordering app for Android, built with React Native, Expo, Expo Router and Redux Toolkit. It has no real backend: a pretend server inside the app handles login, registration and OTPs.
+Tiffin is a practice food-ordering app for Android, built with React Native, Expo, Expo Router and Redux Toolkit. It has no real backend: a pretend server inside the app handles login, registration, OTPs and orders.
 
 ## Features
 
@@ -22,6 +22,10 @@ Tiffin is a practice food-ordering app for Android, built with React Native, Exp
 - The cart holds dishes from one restaurant at a time. Adding a dish from another restaurant asks whether to replace the cart
 - Cart with the restaurant name, line totals and a bill: item total, offer discount, delivery fee, GST and amount to pay
 - The cart and favorites are saved on the phone and restored when the app opens
+- A "Go to checkout" button with the amount to pay stays at the bottom of the cart
+- Checkout shows the delivery address with Change (or "Add delivery address"), the restaurant, dishes and quantities, the full bill and Cash on delivery, the only payment method. "Place order" stays off until there is an address and shows a spinner while the order is placed
+- After an order, the Order placed page shows a tick, the order id, the restaurant and the amount to pay in cash, with View order and Back to Home. Back goes to Home, never to Checkout
+- Your orders lists orders newest first with the restaurant, date and time, items, amount and status. Tapping one shows all dishes, the bill, area and city, payment method and order id
 
 ## Run it
 
@@ -44,12 +48,14 @@ src/
   app/          routes only (Expo Router); (tabs) holds the five bottom-navigation pages
   components/   reusable parts such as RestaurantCard, ProductCard, FoodMenu and QuantityStepper
   screens/      full pages: Login, Register, OTP, Home, Search, Orders, Favorites, Profile,
-                Edit profile, Verify phone, Address, Restaurant, Cart, Terms, Privacy, Photo credits, Loading
-  store/        Redux slices (auth, cart, favorites, filters, profile, address), selectors, the store
+                Edit profile, Verify phone, Address, Restaurant, Cart, Checkout, Order placed,
+                Order details, Terms, Privacy, Photo credits, Loading
+  store/        Redux slices (auth, cart, favorites, filters, profile, address, orders), selectors, the store
                 and saved-data helpers
-  api/          the pretend server (authApi.js)
+  api/          the pretend server (authApi.js for login, orderApi.js for orders)
   data/         the restaurants, their dishes, the 16 foods of the food menu and the photo credits
-  utils/        small pure functions: validation, bill and offer, cart rules, food menu, price format, errors
+  utils/        small pure functions: validation, bill and offer, cart rules, order helpers, food menu,
+                price and date format, errors
   theme.js      all colours, fonts, spacing, sizes, corners and the shadow
 assets/fonts/   Poppins (SIL Open Font License, see OFL.txt)
 assets/food/    food photos and CREDITS.md
@@ -74,6 +80,10 @@ assets/food/    food photos and CREDITS.md
 - The Veg switch (`filters.vegOnly`) is shared by Home and Search. It shows only pure veg restaurants, only veg dishes, and only foods that have a veg dish. Logout turns it off.
 - Profile editing uses its own `profile` slice (`{ status, pending, error }`), so `auth.status` stays `loggedIn` the whole time. A phone change is saved only by the pretend server after the OTP sent to the new number is correct. The pretend server also saves changes to the ready account, so logging in again shows the new details.
 - Address rules: all text is trimmed. House or flat 1 to 50 characters, street or area 3 to 100, landmark up to 100 (optional), city 2 to 50 letters and spaces, pincode 6 digits not starting with 0. The address is stored as `{ address }` (null when there is none) and saved in secure storage under `tiffin.address.<userId>`. Logout clears it from the screen but keeps it saved for the same account. Damaged saved data is ignored.
+- Orders use their own `orders` slice (`{ list, status, error }`). `placeOrder` sends the user id, dish ids with quantities, the address, the payment method (`cod`), the amount the user saw and a request id to `src/api/orderApi.js`.
+- The pretend order server waits one second and checks everything again: the cart is not empty, every dish exists, all dishes are from one restaurant, each quantity is 1 to 10, the address is valid and the payment is cash on delivery. It works out the bill itself with `getBill`. If its amount differs from the amount the user saw (for example because the offer just ended), it refuses the order and the app shows "The total has changed. Please check it again." with the new bill. The same request id always returns the same order, so a retry never makes a second one.
+- An order is a copy: id (such as `TF-7K3Q9P`), user id, time, restaurant name, dish names, prices, quantities, the full bill, payment method, status "Order placed", and only the address type, area and city. Later changes to dishes, prices, the offer or the address do not change it.
+- Orders are saved in AsyncStorage under `tiffin.orders.<userId>`, newest first, at most 50. The cart is emptied only after the order is saved. If anything fails, the cart stays and a clear error shows. Logout clears orders from the screen but keeps them saved for that account. Damaged saved orders are dropped and the good ones kept.
 - Each dish that belongs to the food menu has a `foodId`, and other dishes have `foodId: null`. Every food has at least one dish.
 
 ## Design
@@ -94,7 +104,8 @@ Every photo is credited in `assets/food/CREDITS.md` and in `src/data/photoCredit
 - Session tokens from the server instead of a saved user object, with expiry and refresh
 - Accounts stored in a server database, not on the phone. Here they are kept in secure storage on the phone, which only works for a few test accounts
 - Restaurants, dishes, prices and the bill calculated by the server, so the app cannot change them. The one-restaurant cart rule must also be checked by the server
-- Google login, a real location, payment, order tracking and order history
+- Google login, a real location, online payment and order tracking
+- Orders stored and numbered by the server. Here the pretend server keeps request ids only in memory, and order ids are random, so a clash is very unlikely but not impossible
 - Profile changes checked by the server for the logged-in session. Here the app sends the account id, which only works because there is no real server
 - Addresses stored on the server
 - Offers decided by the server, because the phone's clock can be changed

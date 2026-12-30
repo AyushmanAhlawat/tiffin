@@ -2,11 +2,16 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SecureStore from 'expo-secure-store';
 import { findProduct } from '../data/products';
 import { canAddToCart } from '../utils/cart';
+import { CASH_ON_DELIVERY, MAX_SAVED_ORDERS, ORDER_PLACED } from '../utils/order';
 import {
+  ADDRESS_TYPES,
   cleanAddress,
+  getAreaError,
+  getCityError,
   getEmailError,
   getNameError,
   isValidAddress,
+  isValidOrderId,
   isValidPhone,
   isValidQuantity,
   isValidUserId,
@@ -16,6 +21,8 @@ const USER_KEY = 'tiffin.user';
 const CART_KEY = 'tiffin.cart';
 const FAVORITES_KEY = 'tiffin.favorites';
 const ADDRESS_KEY_PREFIX = 'tiffin.address.';
+const ORDERS_KEY_PREFIX = 'tiffin.orders.';
+const BILL_FIELDS = ['itemTotal', 'discount', 'deliveryFee', 'gst', 'toPay'];
 
 function isValidUser(user) {
   return (
@@ -28,9 +35,42 @@ function isValidUser(user) {
   );
 }
 
-function getAddressKey(userId) {
+function getUserKey(prefix, userId) {
   if (!isValidUserId(userId)) throw new Error('Invalid user id');
-  return `${ADDRESS_KEY_PREFIX}${userId}`;
+  return `${prefix}${userId}`;
+}
+
+function isWholeAmount(value) {
+  return Number.isInteger(value) && value >= 0;
+}
+
+function isValidOrderItem(item) {
+  return (
+    typeof item?.name === 'string' && item.name !== '' && isWholeAmount(item.price) && isValidQuantity(item.quantity)
+  );
+}
+
+function isValidOrderAddress(address) {
+  return (
+    ADDRESS_TYPES.includes(address?.type) && getAreaError(address.area) === '' && getCityError(address.city) === ''
+  );
+}
+
+function isValidOrder(order, userId) {
+  return (
+    isValidOrderId(order?.id) &&
+    order.userId === userId &&
+    isWholeAmount(order.placedAt) &&
+    typeof order.restaurantName === 'string' &&
+    order.restaurantName !== '' &&
+    Array.isArray(order.items) &&
+    order.items.length > 0 &&
+    order.items.every(isValidOrderItem) &&
+    BILL_FIELDS.every((field) => isWholeAmount(order.bill?.[field])) &&
+    order.paymentMethod === CASH_ON_DELIVERY &&
+    order.status === ORDER_PLACED &&
+    isValidOrderAddress(order.address)
+  );
 }
 
 function cleanSavedCart(saved) {
@@ -49,6 +89,15 @@ function cleanSavedCart(saved) {
 function cleanSavedFavorites(saved) {
   if (!Array.isArray(saved)) return [];
   return [...new Set(saved)].filter((productId) => findProduct(productId));
+}
+
+function cleanSavedOrders(saved, userId) {
+  if (!Array.isArray(saved)) return [];
+  return saved
+    .filter((order) => isValidOrder(order, userId))
+    .filter((order, index, orders) => orders.findIndex((item) => item.id === order.id) === index)
+    .sort((first, second) => second.placedAt - first.placedAt)
+    .slice(0, MAX_SAVED_ORDERS);
 }
 
 async function writeSavedValue(key, value, isEmpty) {
@@ -106,7 +155,8 @@ export function writeSavedFavorites(ids) {
 
 export async function readSavedAddress(userId) {
   try {
-    const address = cleanAddress(JSON.parse(await SecureStore.getItemAsync(getAddressKey(userId))));
+    const saved = await SecureStore.getItemAsync(getUserKey(ADDRESS_KEY_PREFIX, userId));
+    const address = cleanAddress(JSON.parse(saved));
     return isValidAddress(address) ? address : null;
   } catch {
     return null;
@@ -114,9 +164,22 @@ export async function readSavedAddress(userId) {
 }
 
 export async function writeSavedAddress(userId, address) {
-  await SecureStore.setItemAsync(getAddressKey(userId), JSON.stringify(address));
+  await SecureStore.setItemAsync(getUserKey(ADDRESS_KEY_PREFIX, userId), JSON.stringify(address));
 }
 
 export async function deleteSavedAddress(userId) {
-  await SecureStore.deleteItemAsync(getAddressKey(userId));
+  await SecureStore.deleteItemAsync(getUserKey(ADDRESS_KEY_PREFIX, userId));
+}
+
+export async function readSavedOrders(userId) {
+  try {
+    const saved = await AsyncStorage.getItem(getUserKey(ORDERS_KEY_PREFIX, userId));
+    return cleanSavedOrders(JSON.parse(saved), userId);
+  } catch {
+    return [];
+  }
+}
+
+export async function writeSavedOrders(userId, orders) {
+  await AsyncStorage.setItem(getUserKey(ORDERS_KEY_PREFIX, userId), JSON.stringify(orders));
 }

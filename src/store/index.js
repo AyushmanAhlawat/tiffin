@@ -4,6 +4,7 @@ import authReducer from './authSlice';
 import cartReducer from './cartSlice';
 import favoritesReducer from './favoritesSlice';
 import filtersReducer from './filtersSlice';
+import ordersReducer from './ordersSlice';
 import profileReducer from './profileSlice';
 import { writeSavedCart, writeSavedFavorites } from './storage';
 
@@ -15,6 +16,7 @@ export const store = configureStore({
     filters: filtersReducer,
     profile: profileReducer,
     address: addressReducer,
+    orders: ordersReducer,
   },
 });
 

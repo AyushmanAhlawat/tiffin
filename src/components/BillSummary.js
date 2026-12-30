@@ -3,7 +3,7 @@ import { colors, fonts, fontSize, radius, shadow, spacing } from '../theme';
 import { FREE_DELIVERY_FROM, GST_PERCENT, isOfferActive, OFFER } from '../utils/bill';
 import { formatPrice } from '../utils/format';
 
-export default function BillSummary({ bill }) {
+export default function BillSummary({ bill, isSavedOrder = false }) {
   const amountForFreeDelivery = FREE_DELIVERY_FROM - bill.itemTotal;
 
   return (
@@ -15,11 +15,11 @@ export default function BillSummary({ bill }) {
       </View>
       {bill.discount > 0 && (
         <View style={styles.row}>
-          <Text style={styles.label}>Offer discount ({OFFER.percent}% off)</Text>
+          <Text style={styles.label}>{isSavedOrder ? 'Offer discount' : `Offer discount (${OFFER.percent}% off)`}</Text>
           <Text style={styles.saving}>−{formatPrice(bill.discount)}</Text>
         </View>
       )}
-      {isOfferActive(new Date()) && (
+      {!isSavedOrder && isOfferActive(new Date()) && (
         <Text style={styles.offerRules}>
           {OFFER.percent}% off up to {formatPrice(OFFER.maxDiscount)} on orders of {formatPrice(OFFER.minItemTotal)} or
           more, till {OFFER.lastDay}.
@@ -31,11 +31,11 @@ export default function BillSummary({ bill }) {
           {bill.deliveryFee === 0 ? 'FREE' : formatPrice(bill.deliveryFee)}
         </Text>
       </View>
-      {amountForFreeDelivery > 0 && (
+      {!isSavedOrder && amountForFreeDelivery > 0 && (
         <Text style={styles.hint}>Add {formatPrice(amountForFreeDelivery)} more for free delivery</Text>
       )}
       <View style={styles.row}>
-        <Text style={styles.label}>GST ({GST_PERCENT}%)</Text>
+        <Text style={styles.label}>{isSavedOrder ? 'GST' : `GST (${GST_PERCENT}%)`}</Text>
         <Text style={styles.value}>{formatPrice(bill.gst)}</Text>
       </View>
       <View style={[styles.row, styles.totalRow]}>

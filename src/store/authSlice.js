@@ -4,6 +4,7 @@ import { toFriendlyError } from '../utils/errors';
 import { clearAddress, loadAddress } from './addressSlice';
 import { emptyCart, loadCart } from './cartSlice';
 import { clearFavorites, loadFavorites } from './favoritesSlice';
+import { clearOrders, loadOrders } from './ordersSlice';
 import { deleteSavedUser, readSavedUser, writeSavedUser } from './storage';
 
 function isNotBusy(_, { getState }) {
@@ -17,6 +18,7 @@ export const restoreSession = createAsyncThunk('auth/restoreSession', async (_, 
     await dispatch(loadCart());
     await dispatch(loadFavorites());
     await dispatch(loadAddress(user.id));
+    await dispatch(loadOrders(user.id));
   }
   return user;
 });
@@ -40,6 +42,7 @@ export const verifyOtp = createAsyncThunk(
       const user = await checkOtp({ phone: getState().auth.pending.phone, otp });
       await writeSavedUser(user);
       await dispatch(loadAddress(user.id));
+      await dispatch(loadOrders(user.id));
       return user;
     } catch (error) {
       return rejectWithValue(toFriendlyError(error));
@@ -53,6 +56,7 @@ export const logout = createAsyncThunk('auth/logout', async (_, { dispatch }) =>
   dispatch(emptyCart());
   dispatch(clearFavorites());
   dispatch(clearAddress());
+  dispatch(clearOrders());
 });
 
 const authSlice = createSlice({

@@ -1,7 +1,7 @@
 import { createSelector } from '@reduxjs/toolkit';
 import products from '../data/products';
 import { findRestaurant } from '../data/restaurants';
-import { getBill } from '../utils/bill';
+import { getBill, isOfferActive } from '../utils/bill';
 import { getCartRestaurantId } from '../utils/cart';
 
 export function selectQuantity(state, productId) {
@@ -34,4 +34,10 @@ export function selectItemTotal(state) {
   return selectCartLines(state).reduce((sum, line) => sum + line.lineTotal, 0);
 }
 
-export const selectBill = createSelector([selectItemTotal], (itemTotal) => getBill(itemTotal, new Date()));
+function selectIsOfferActive() {
+  return isOfferActive(new Date());
+}
+
+export const selectBill = createSelector([selectItemTotal, selectIsOfferActive], (itemTotal) =>
+  getBill(itemTotal, new Date()),
+);

@@ -41,6 +41,9 @@ export default function AppNavigator() {
         <Stack.Screen name="edit-profile" />
         <Stack.Screen name="verify-phone" />
         <Stack.Screen name="address" />
+        <Stack.Screen name="checkout" />
+        <Stack.Screen name="order-placed/[id]" />
+        <Stack.Screen name="order/[id]" />
       </Stack.Protected>
       <Stack.Screen name="terms" />
       <Stack.Screen name="privacy" />

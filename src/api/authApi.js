@@ -1,4 +1,5 @@
 import * as SecureStore from 'expo-secure-store';
+import { friendlyError } from '../utils/errors';
 import {
   cleanEmail,
   cleanText,
@@ -24,14 +25,6 @@ const otpRecords = {};
 
 function wait() {
   return new Promise((resolve) => setTimeout(resolve, WAIT_MS));
-}
-
-function apiError(message, field = null, code = null) {
-  const error = new Error(message);
-  error.isFriendly = true;
-  error.field = field;
-  error.code = code;
-  return error;
 }
 
 function isValidAccount(account) {
@@ -73,7 +66,7 @@ function isTaken(accounts, field, value, ownerId = null) {
 
 function findAccountById(accounts, userId) {
   const account = accounts.find((item) => item.id === userId);
-  if (!account) throw apiError('Your account was not found. Please log out and log in again.');
+  if (!account) throw friendlyError('Your account was not found. Please log out and log in again.');
   return account;
 }
 
@@ -81,19 +74,19 @@ function checkProfile(accounts, { id, name, email, phone }) {
   findAccountById(accounts, id);
 
   const nameError = getNameError(name);
-  if (nameError) throw apiError(nameError, 'name');
+  if (nameError) throw friendlyError(nameError, 'name');
 
   const emailError = getEmailError(email);
-  if (emailError) throw apiError(emailError, 'email');
+  if (emailError) throw friendlyError(emailError, 'email');
 
   const phoneError = getPhoneError(phone);
-  if (phoneError) throw apiError(phoneError, 'phone');
+  if (phoneError) throw friendlyError(phoneError, 'phone');
 
   if (isTaken(accounts, 'email', cleanEmail(email), id)) {
-    throw apiError('This email is used by another account', 'email', 'taken');
+    throw friendlyError('This email is used by another account', 'email', 'taken');
   }
   if (isTaken(accounts, 'phone', phone, id)) {
-    throw apiError('This number is used by another account', 'phone', 'taken');
+    throw friendlyError('This number is used by another account', 'phone', 'taken');
   }
   return { id, name: cleanText(name), email: cleanEmail(email), phone };
 }
@@ -109,7 +102,7 @@ async function checkDetails({ mode, id, name, email, phone }) {
 
   if (mode === 'login') {
     if (!accounts.some((account) => account.phone === phone)) {
-      throw apiError('No account found with this number', 'phone', 'noAccount');
+      throw friendlyError('No account found with this number', 'phone', 'noAccount');
     }
     return { mode, phone };
   }
@@ -121,16 +114,16 @@ async function checkDetails({ mode, id, name, email, phone }) {
   if (mode !== 'register') throw new Error('Unknown mode');
 
   const nameError = getNameError(name);
-  if (nameError) throw apiError(nameError, 'name');
+  if (nameError) throw friendlyError(nameError, 'name');
 
   const emailError = getEmailError(email);
-  if (emailError) throw apiError(emailError, 'email');
+  if (emailError) throw friendlyError(emailError, 'email');
 
   if (isTaken(accounts, 'phone', phone)) {
-    throw apiError('This number is already registered', 'phone', 'taken');
+    throw friendlyError('This number is already registered', 'phone', 'taken');
   }
   if (isTaken(accounts, 'email', cleanEmail(email))) {
-    throw apiError('This email is already registered', 'email', 'taken');
+    throw friendlyError('This email is already registered', 'email', 'taken');
   }
   return { mode, name: cleanText(name), email: cleanEmail(email), phone };
 }
@@ -141,14 +134,14 @@ function checkResendWait(phone) {
 
   const secondsLeft = Math.ceil((record.sentAt + RESEND_WAIT_MS - Date.now()) / 1000);
   if (secondsLeft > 0) {
-    throw apiError(`Please wait ${secondsLeft} seconds before asking for a new OTP.`);
+    throw friendlyError(`Please wait ${secondsLeft} seconds before asking for a new OTP.`);
   }
 }
 
 async function createAccount({ name, email, phone }) {
   const accounts = await getAccounts();
   if (isTaken(accounts, 'phone', phone) || isTaken(accounts, 'email', email)) {
-    throw apiError('This number or email is already registered');
+    throw friendlyError('This number or email is already registered');
   }
 
   const account = { id: `user-${Date.now()}`, name, email, phone };
@@ -159,25 +152,25 @@ async function createAccount({ name, email, phone }) {
 async function findAccount(phone) {
   const accounts = await getAccounts();
   const account = accounts.find((item) => item.phone === phone);
-  if (!account) throw apiError('No account found with this number', 'phone', 'noAccount');
+  if (!account) throw friendlyError('No account found with this number', 'phone', 'noAccount');
   return account;
 }
 
 async function takeOtpRecord({ phone, otp, modes }) {
   await wait();
 
-  if (!isValidOtp(otp)) throw apiError('Enter the 6-digit OTP', 'otp');
+  if (!isValidOtp(otp)) throw friendlyError('Enter the 6-digit OTP', 'otp');
 
   const record = otpRecords[phone];
   if (!record || !modes.includes(record.details.mode) || Date.now() - record.sentAt >= OTP_LIFETIME_MS) {
-    throw apiError('This OTP has expired. Please request a new one.', 'otp');
+    throw friendlyError('This OTP has expired. Please request a new one.', 'otp');
   }
-  if (record.wrongTries >= MAX_WRONG_TRIES) throw apiError(TOO_MANY_TRIES, 'otp');
+  if (record.wrongTries >= MAX_WRONG_TRIES) throw friendlyError(TOO_MANY_TRIES, 'otp');
 
   if (otp !== CORRECT_OTP) {
     record.wrongTries += 1;
     const message = record.wrongTries >= MAX_WRONG_TRIES ? TOO_MANY_TRIES : 'Wrong OTP. Please check and try again.';
-    throw apiError(message, 'otp');
+    throw friendlyError(message, 'otp');
   }
 
   delete otpRecords[phone];
@@ -188,8 +181,8 @@ export async function requestOtp(details) {
   await wait();
 
   const phoneError = getPhoneError(details.phone);
-  if (phoneError) throw apiError(phoneError, 'phone');
-  if (details.phone === FAILING_PHONE) throw apiError('Could not send the OTP. Please try again.');
+  if (phoneError) throw friendlyError(phoneError, 'phone');
+  if (details.phone === FAILING_PHONE) throw friendlyError('Could not send the OTP. Please try again.');
 
   const checkedDetails = await checkDetails(details);
   checkResendWait(details.phone);

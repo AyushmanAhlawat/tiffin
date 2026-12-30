@@ -7,10 +7,12 @@ import BillSummary from '../components/BillSummary';
 import CartItem from '../components/CartItem';
 import DishImage from '../components/DishImage';
 import EmptyState from '../components/EmptyState';
+import PrimaryButton from '../components/PrimaryButton';
 import ScreenHeader from '../components/ScreenHeader';
 import TextLink from '../components/TextLink';
 import { selectBill, selectCartLines, selectCartRestaurant } from '../store/cartSelectors';
 import { colors, fonts, fontSize, radius, shadow, spacing } from '../theme';
+import { formatPrice } from '../utils/format';
 
 export default function CartScreen() {
   const lines = useSelector(selectCartLines);
@@ -66,6 +68,15 @@ export default function CartScreen() {
           />
         }
       />
+      {lines.length > 0 && (
+        <View style={styles.checkoutBar}>
+          <PrimaryButton
+            title={`Go to checkout · ${formatPrice(bill.toPay)}`}
+            icon="arrow-forward"
+            onPress={() => router.push('/checkout')}
+          />
+        </View>
+      )}
     </SafeAreaView>
   );
 }
@@ -87,4 +98,5 @@ const styles = StyleSheet.create({
   restaurantText: { flex: 1, gap: spacing.tiny },
   restaurantName: { fontSize: fontSize.large, fontFamily: fonts.semiBold, color: colors.text },
   restaurantLink: { fontSize: fontSize.body, fontFamily: fonts.semiBold, color: colors.primary },
+  checkoutBar: { paddingHorizontal: spacing.medium, paddingVertical: spacing.small },
 });

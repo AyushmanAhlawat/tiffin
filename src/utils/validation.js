@@ -8,6 +8,7 @@ const OTP_PATTERN = /^[0-9]{6}$/;
 const USER_ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
 const CITY_PATTERN = /^\p{L}[\p{L}\p{M} ]*$/u;
 const PINCODE_PATTERN = /^[1-9][0-9]{5}$/;
+const ORDER_ID_PATTERN = /^TF-[A-Z0-9]{6}$/;
 
 export function cleanText(text) {
   return typeof text === 'string' ? text.trim() : '';
@@ -54,6 +55,10 @@ export function isValidOtp(otp) {
 
 export function isValidUserId(id) {
   return typeof id === 'string' && USER_ID_PATTERN.test(id);
+}
+
+export function isValidOrderId(id) {
+  return typeof id === 'string' && ORDER_ID_PATTERN.test(id);
 }
 
 export function isValidQuantity(quantity) {
