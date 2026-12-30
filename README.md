@@ -37,21 +37,6 @@ Tiffin is a practice food-ordering app for Android, built with React Native, Exp
 2. In this folder, run `npm install` and then `npx expo start`.
 3. Scan the QR code with Expo Go. The phone and computer must be on the same Wi-Fi.
 
-## Test it
-
-Run `npm test`. It runs 31 short Jest tests (with the `jest-expo` preset) in `__tests__/`:
-
-| File | What it checks |
-|---|---|
-| `validation.test.js` | Phone, OTP, name, email and address rules |
-| `bill.test.js` | The bill table below, and the last day of the offer |
-| `cart.test.js` | Add, remove, the limit of 10, the one-restaurant rule and Replace |
-| `otp.test.js` | Right and wrong OTP, 5 wrong tries, 5-minute expiry, 30-second resend wait, unknown number |
-| `orders.test.js` | The server's own bill, a changed total, the same request id, two restaurants, and that placing an order leaves the cart for Checkout to empty |
-| `photos.test.js` | No veg dish or pure veg restaurant shows a non-veg photo, and every food, restaurant and dish has a photo |
-
-The tests call plain functions and reducers, so they need no phone. The one-second wait of the pretend server is replaced with an instant one in the tests.
-
 ## Test account
 
 | What | Value |
@@ -74,7 +59,6 @@ src/
   utils/        small pure functions: validation, bill and offer, cart rules, order helpers, food menu,
                 price and date format, errors
   theme.js      all colours, fonts, spacing, sizes, corners, the shadow and the card style
-__tests__/      Jest tests
 assets/         app icon, adaptive icon, splash image, Google logo, leaf drawings, fonts/ (Poppins, and
                 Caveat for the Login title) and food/ photos
 docs/           README screenshots
@@ -124,7 +108,7 @@ All colours live in `src/theme.js` and are named by their job. To change the loo
 
 ## Photos
 
-Food photos live in `assets/food/`. The heroes, the leaf drawings and most food photos were created with ChatGPT (OpenAI). The restaurant photo and three burrito photos were created with Gemini (Google). Momos, sushi and tiramisu are CC0 (public domain) photos. Every dish has a photo: a dish with no photo of its own uses another photo from the same restaurant, and a veg dish or a pure veg restaurant never shows a non-veg photo. `photos.test.js` checks both rules. Every picture is listed in `assets/food/CREDITS.md`; update it when you add or change one.
+Food photos live in `assets/food/`. The heroes, the leaf drawings and most food photos were created with ChatGPT (OpenAI). The restaurant photo and three burrito photos were created with Gemini (Google). Momos, sushi and tiramisu are CC0 (public domain) photos. Every dish has a photo: a dish with no photo of its own uses another photo from the same restaurant, and a veg dish or a pure veg restaurant never shows a non-veg photo. Every picture is listed in `assets/food/CREDITS.md`; update it when you add or change one.
 
 All 10 restaurants share one photo for now. The food photos are small (about 500 to 600 pixels wide), so they look soft on the wide dish cards.
 
@@ -137,4 +121,4 @@ All 10 restaurants share one photo for now. The food photos are small (about 500
 - Profile changes checked against the logged-in session. Here the app sends the account id, which is only safe because there is no real server
 - Order ids made by the server, so they can never clash
 - Google login, a real location, online payment and live order tracking
-- More tests (screens and full flows), crash reporting, analytics and a signed release build
+- Crash reporting and analytics
