@@ -104,7 +104,7 @@ docs/           README screenshots
 
 ## Design
 
-All colours live in `src/theme.js` and are named by their job. To change the look, edit only that file. The colour table and the readability rules are in `CLAUDE.md`. The app icon, Android adaptive icon and splash screen use the Ionicons leaf of the Tiffin logo in olive and cream. The splash screen shows only in a real build, not in Expo Go.
+All colours live in `src/theme.js`, named by their job with their hex codes, so to change the look you edit only that file. The app icon, Android adaptive icon and splash screen use the Ionicons leaf of the Tiffin logo in olive and cream. The splash screen shows only in a real build, not in Expo Go.
 
 ## Photos
 

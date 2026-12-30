@@ -60,6 +60,10 @@ Each was cropped to a square and resized to 600 × 600. Nothing else was changed
 | veg-maki.jpg | Sushi, Avocado Maki, Cucumber Kappa Maki | [Vegetarian Sushi Maki roll](https://commons.wikimedia.org/wiki/File:Vegetarian_Sushi_Maki_roll.jpg) | Miscellaneous contributor |
 | tiramisu.jpg | Tiramisu | [Piece of tiramisu cake on a white plate decorated with chocolate sauce](https://commons.wikimedia.org/wiki/File:Piece_of_tiramisu_cake_on_a_white_plate_decorated_with_chocolate_sauce.jpg) | Daria Yakovleva, minor edits by Subsidiary account |
 
+## App icons
+
+The app icon, Android adaptive icon and splash screen use the leaf shape from Ionicons (MIT licence), drawn in our olive and cream.
+
 ## Google logo
 
 `assets/google-logo.png` is the "G" cut from the light, square, no-text button in Google's official sign-in assets: https://developers.google.com/static/identity/images/signin-assets.zip. It is used only on the "Continue with Google" button, as Google's branding guidelines allow.
