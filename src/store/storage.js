@@ -2,21 +2,35 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SecureStore from 'expo-secure-store';
 import { findProduct } from '../data/products';
 import { canAddToCart } from '../utils/cart';
-import { getEmailError, getNameError, isValidPhone, isValidQuantity } from '../utils/validation';
+import {
+  cleanAddress,
+  getEmailError,
+  getNameError,
+  isValidAddress,
+  isValidPhone,
+  isValidQuantity,
+  isValidUserId,
+} from '../utils/validation';
 
 const USER_KEY = 'tiffin.user';
 const CART_KEY = 'tiffin.cart';
 const FAVORITES_KEY = 'tiffin.favorites';
+const ADDRESS_KEY_PREFIX = 'tiffin.address.';
 
 function isValidUser(user) {
   return (
-    typeof user?.id === 'string' &&
+    isValidUserId(user?.id) &&
     getNameError(user.name) === '' &&
     getEmailError(user.email) === '' &&
     isValidPhone(user.phone) &&
     user.photo === null &&
     user.method === 'phone'
   );
+}
+
+function getAddressKey(userId) {
+  if (!isValidUserId(userId)) throw new Error('Invalid user id');
+  return `${ADDRESS_KEY_PREFIX}${userId}`;
 }
 
 function cleanSavedCart(saved) {
@@ -88,4 +102,21 @@ export async function readSavedFavorites() {
 
 export function writeSavedFavorites(ids) {
   return writeSavedValue(FAVORITES_KEY, ids, ids.length === 0);
+}
+
+export async function readSavedAddress(userId) {
+  try {
+    const address = cleanAddress(JSON.parse(await SecureStore.getItemAsync(getAddressKey(userId))));
+    return isValidAddress(address) ? address : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function writeSavedAddress(userId, address) {
+  await SecureStore.setItemAsync(getAddressKey(userId), JSON.stringify(address));
+}
+
+export async function deleteSavedAddress(userId) {
+  await SecureStore.deleteItemAsync(getAddressKey(userId));
 }

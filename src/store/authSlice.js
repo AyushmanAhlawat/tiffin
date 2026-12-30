@@ -1,15 +1,10 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { checkOtp, requestOtp } from '../api/authApi';
+import { toFriendlyError } from '../utils/errors';
+import { clearAddress, loadAddress } from './addressSlice';
 import { emptyCart, loadCart } from './cartSlice';
 import { clearFavorites, loadFavorites } from './favoritesSlice';
 import { deleteSavedUser, readSavedUser, writeSavedUser } from './storage';
-
-function toFriendlyError(error) {
-  if (error.isFriendly) {
-    return { message: error.message, field: error.field, code: error.code };
-  }
-  return { message: 'Something went wrong. Please try again.', field: null, code: null };
-}
 
 function isNotBusy(_, { getState }) {
   const { status } = getState().auth;
@@ -21,6 +16,7 @@ export const restoreSession = createAsyncThunk('auth/restoreSession', async (_, 
   if (user) {
     await dispatch(loadCart());
     await dispatch(loadFavorites());
+    await dispatch(loadAddress(user.id));
   }
   return user;
 });
@@ -39,10 +35,11 @@ export const sendOtp = createAsyncThunk(
 
 export const verifyOtp = createAsyncThunk(
   'auth/verifyOtp',
-  async (otp, { getState, rejectWithValue }) => {
+  async (otp, { dispatch, getState, rejectWithValue }) => {
     try {
       const user = await checkOtp({ phone: getState().auth.pending.phone, otp });
       await writeSavedUser(user);
+      await dispatch(loadAddress(user.id));
       return user;
     } catch (error) {
       return rejectWithValue(toFriendlyError(error));
@@ -55,6 +52,7 @@ export const logout = createAsyncThunk('auth/logout', async (_, { dispatch }) =>
   await deleteSavedUser();
   dispatch(emptyCart());
   dispatch(clearFavorites());
+  dispatch(clearAddress());
 });
 
 const authSlice = createSlice({
@@ -63,6 +61,9 @@ const authSlice = createSlice({
   reducers: {
     clearError(state) {
       state.error = null;
+    },
+    updateUser(state, action) {
+      state.user = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -104,5 +105,5 @@ const authSlice = createSlice({
   },
 });
 
-export const { clearError } = authSlice.actions;
+export const { clearError, updateUser } = authSlice.actions;
 export default authSlice.reducer;

@@ -38,9 +38,13 @@ export default function AppNavigator() {
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="restaurant/[id]" />
         <Stack.Screen name="cart" />
+        <Stack.Screen name="edit-profile" />
+        <Stack.Screen name="verify-phone" />
+        <Stack.Screen name="address" />
       </Stack.Protected>
       <Stack.Screen name="terms" />
       <Stack.Screen name="privacy" />
+      <Stack.Screen name="credits" />
     </Stack>
   );
 }

@@ -1,8 +1,10 @@
 import { configureStore } from '@reduxjs/toolkit';
+import addressReducer from './addressSlice';
 import authReducer from './authSlice';
 import cartReducer from './cartSlice';
 import favoritesReducer from './favoritesSlice';
 import filtersReducer from './filtersSlice';
+import profileReducer from './profileSlice';
 import { writeSavedCart, writeSavedFavorites } from './storage';
 
 export const store = configureStore({
@@ -11,6 +13,8 @@ export const store = configureStore({
     cart: cartReducer,
     favorites: favoritesReducer,
     filters: filtersReducer,
+    profile: profileReducer,
+    address: addressReducer,
   },
 });
 

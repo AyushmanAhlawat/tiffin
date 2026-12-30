@@ -1,12 +1,21 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { router, useIsFocused } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDispatch, useSelector } from 'react-redux';
-import PrimaryButton from '../components/PrimaryButton';
-import ScreenHeader from '../components/ScreenHeader';
+import MenuRow from '../components/MenuRow';
 import { logout } from '../store/authSlice';
 import { colors, fonts, fontSize, radius, shadow, sizes, spacing } from '../theme';
+
+const menuItems = [
+  { icon: 'receipt-outline', title: 'Your orders', href: '/orders' },
+  { icon: 'location-outline', title: 'Delivery address', href: '/address' },
+  { icon: 'heart-outline', title: 'Favorites', href: '/favorites' },
+  { icon: 'images-outline', title: 'Photo credits', href: '/credits' },
+  { icon: 'document-text-outline', title: 'Terms of Service', href: '/terms' },
+  { icon: 'shield-checkmark-outline', title: 'Privacy Policy', href: '/privacy' },
+];
 
 function getInitials(name) {
   return name
@@ -18,6 +27,8 @@ function getInitials(name) {
 }
 
 export default function ProfileScreen() {
+  const insets = useSafeAreaInsets();
+  const isFocused = useIsFocused();
   const dispatch = useDispatch();
   const user = useSelector((state) => state.auth.user);
 
@@ -30,64 +41,92 @@ export default function ProfileScreen() {
     ]);
   }
 
-  const details = [
-    { icon: 'call-outline', label: 'Mobile number', value: `+91 ${user.phone}` },
-    { icon: 'mail-outline', label: 'Email', value: user.email },
-  ];
-
   return (
-    <SafeAreaView style={styles.screen} edges={['top']}>
-      <StatusBar style="dark" />
-      <ScreenHeader title="Profile" showBack={false} />
+    <View style={styles.screen}>
+      {isFocused && <StatusBar style="light" />}
+      <View style={[styles.statusBarSpace, { height: insets.top }]} />
       <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.avatar} accessibilityLabel={`Initials ${getInitials(user.name)}`} accessible>
-          <Text style={styles.initials}>{getInitials(user.name)}</Text>
+        <View style={styles.banner}>
+          <View style={styles.avatar} accessibilityLabel={`Initials ${getInitials(user.name)}`} accessible>
+            <Text style={styles.initials}>{getInitials(user.name)}</Text>
+          </View>
+          <Text style={styles.name} accessibilityRole="header">
+            {user.name}
+          </Text>
+          <Text style={styles.detail}>+91 {user.phone}</Text>
+          <Text style={styles.detail}>{user.email}</Text>
+          <Pressable
+            onPress={() => router.push('/edit-profile')}
+            accessibilityRole="button"
+            accessibilityLabel="Edit profile"
+            style={({ pressed }) => [styles.editButton, pressed && styles.pressed]}
+          >
+            <Ionicons name="create-outline" size={sizes.smallIcon} color={colors.primary} />
+            <Text style={styles.editText}>Edit profile</Text>
+          </Pressable>
         </View>
-        <Text style={styles.name} accessibilityRole="header">
-          {user.name}
-        </Text>
 
         <View style={styles.card}>
-          {details.map((detail) => (
-            <View key={detail.label} style={styles.detailRow}>
-              <Ionicons name={detail.icon} size={sizes.icon} color={colors.primary} />
-              <View style={styles.detailText}>
-                <Text style={styles.detailLabel}>{detail.label}</Text>
-                <Text style={styles.detailValue}>{detail.value}</Text>
-              </View>
+          {menuItems.map((item, index) => (
+            <View key={item.href}>
+              {index > 0 && <View style={styles.separator} />}
+              <MenuRow icon={item.icon} title={item.title} onPress={() => router.navigate(item.href)} />
             </View>
           ))}
         </View>
 
-        <PrimaryButton title="Log out" icon="log-out-outline" onPress={confirmLogout} />
+        <View style={styles.card}>
+          <MenuRow icon="log-out-outline" title="Log out" onPress={confirmLogout} />
+        </View>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  content: { alignItems: 'center', gap: spacing.medium, padding: spacing.large },
+  statusBarSpace: { backgroundColor: colors.primary },
+  content: { gap: spacing.medium, paddingBottom: spacing.large },
+  banner: {
+    alignItems: 'center',
+    gap: spacing.tiny,
+    paddingHorizontal: spacing.large,
+    paddingTop: spacing.small,
+    paddingBottom: spacing.large,
+    backgroundColor: colors.primary,
+    borderBottomLeftRadius: radius.hero,
+    borderBottomRightRadius: radius.hero,
+  },
   avatar: {
     width: sizes.avatar,
     height: sizes.avatar,
+    marginBottom: spacing.tiny,
     borderRadius: radius.round,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.primary,
+    backgroundColor: colors.card,
   },
-  initials: { fontSize: fontSize.title, fontFamily: fonts.bold, color: colors.onPrimary },
-  name: { fontSize: fontSize.heading, fontFamily: fonts.bold, color: colors.text, textAlign: 'center' },
+  initials: { fontSize: fontSize.title, fontFamily: fonts.bold, color: colors.primary },
+  name: { fontSize: fontSize.heading, fontFamily: fonts.bold, color: colors.onPrimary, textAlign: 'center' },
+  detail: { fontSize: fontSize.body, fontFamily: fonts.regular, color: colors.onPrimary, textAlign: 'center' },
+  editButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.small,
+    minHeight: sizes.touch,
+    marginTop: spacing.small,
+    paddingHorizontal: spacing.large,
+    borderRadius: radius.round,
+    backgroundColor: colors.card,
+  },
+  pressed: { opacity: 0.85 },
+  editText: { fontSize: fontSize.medium, fontFamily: fonts.semiBold, color: colors.primary },
   card: {
-    alignSelf: 'stretch',
-    gap: spacing.medium,
-    padding: spacing.large,
+    marginHorizontal: spacing.medium,
+    overflow: 'hidden',
     borderRadius: radius.large,
     backgroundColor: colors.card,
     ...shadow,
   },
-  detailRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.medium },
-  detailText: { flex: 1 },
-  detailLabel: { fontSize: fontSize.small, fontFamily: fonts.regular, color: colors.textLight },
-  detailValue: { fontSize: fontSize.medium, fontFamily: fonts.medium, color: colors.text },
+  separator: { height: 1, marginLeft: spacing.medium + sizes.icon + spacing.medium, backgroundColor: colors.border },
 });

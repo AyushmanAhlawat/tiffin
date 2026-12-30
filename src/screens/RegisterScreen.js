@@ -12,7 +12,7 @@ import TextField from '../components/TextField';
 import TextLink from '../components/TextLink';
 import { clearError, sendOtp } from '../store/authSlice';
 import { colors, fonts, fontSize, spacing } from '../theme';
-import { cleanEmail, cleanName, cleanPhone, getEmailError, getNameError, getPhoneError } from '../utils/validation';
+import { cleanEmail, cleanPhone, cleanText, getEmailError, getNameError, getPhoneError } from '../utils/validation';
 
 export default function RegisterScreen() {
   const params = useLocalSearchParams();
@@ -50,7 +50,7 @@ export default function RegisterScreen() {
     setTouched({ name: true, email: true, phone: true });
     if (!isFormValid) return;
 
-    const details = { mode: 'register', name: cleanName(name), email: cleanEmail(email), phone };
+    const details = { mode: 'register', name: cleanText(name), email: cleanEmail(email), phone };
     const result = await dispatch(sendOtp(details));
     if (sendOtp.fulfilled.match(result)) router.push('/otp');
   }

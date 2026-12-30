@@ -63,7 +63,7 @@ export const sizes = {
   addButton: 40,
   vegMark: 16,
   vegDot: 8,
-  avatar: 96,
+  avatar: 80,
 };
 
 export const heroShare = { login: 0.35 };

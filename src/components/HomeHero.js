@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSelector } from 'react-redux';
 import HeroPhoto from './HeroPhoto';
 import PrimaryButton from './PrimaryButton';
 import { colors, fonts, fontSize, radius, shadow, sizes, spacing } from '../theme';
@@ -10,14 +11,34 @@ import { formatPrice } from '../utils/format';
 
 export default function HomeHero({ onExplore }) {
   const insets = useSafeAreaInsets();
+  const address = useSelector((state) => state.address.address);
   const showOffer = isOfferActive(new Date());
 
   return (
     <View style={[styles.hero, { paddingTop: insets.top }]}>
       <HeroPhoto source={require('../../assets/food/hero-home.jpg')} shadeColor={colors.heroShadeLight} />
       <View style={styles.topRow}>
-        <Ionicons name="location" size={sizes.icon} color={colors.primary} />
-        <Text style={styles.location}>Delivering in Noida</Text>
+        <Pressable
+          onPress={() => router.push('/address')}
+          accessibilityRole="button"
+          accessibilityLabel={address ? `Delivering to ${address.type}, ${address.area}, ${address.city}` : 'Add delivery address'}
+          style={({ pressed }) => [styles.address, pressed && styles.pressed]}
+        >
+          <Ionicons name="location" size={sizes.icon} color={colors.primary} />
+          {address ? (
+            <View style={styles.addressText}>
+              <Text style={styles.addressLabel}>Delivering to {address.type}</Text>
+              <Text style={styles.location} numberOfLines={1}>
+                {address.area}, {address.city}
+              </Text>
+            </View>
+          ) : (
+            <Text style={[styles.location, styles.addressText]} numberOfLines={1}>
+              Add delivery address
+            </Text>
+          )}
+          <Ionicons name="chevron-down" size={sizes.smallIcon} color={colors.text} />
+        </Pressable>
         <Pressable
           onPress={() => router.navigate('/profile')}
           accessibilityRole="button"
@@ -60,7 +81,10 @@ const styles = StyleSheet.create({
     borderBottomRightRadius: radius.hero,
   },
   topRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.small },
-  location: { flex: 1, fontSize: fontSize.medium, fontFamily: fonts.semiBold, color: colors.text },
+  address: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.small, minHeight: sizes.touch },
+  addressText: { flexShrink: 1 },
+  addressLabel: { fontSize: fontSize.small, fontFamily: fonts.regular, color: colors.text },
+  location: { fontSize: fontSize.medium, fontFamily: fonts.semiBold, color: colors.text },
   profile: {
     width: sizes.touch,
     height: sizes.touch,
