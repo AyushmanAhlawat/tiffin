@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { colors, fonts, fontSize, radius, shadow, spacing } from '../theme';
-import { FREE_DELIVERY_FROM, GST_PERCENT, OFFER } from '../utils/bill';
+import { FREE_DELIVERY_FROM, GST_PERCENT, isOfferActive, OFFER } from '../utils/bill';
 import { formatPrice } from '../utils/format';
 
 export default function BillSummary({ bill }) {
@@ -18,6 +18,12 @@ export default function BillSummary({ bill }) {
           <Text style={styles.label}>Offer discount ({OFFER.percent}% off)</Text>
           <Text style={styles.saving}>−{formatPrice(bill.discount)}</Text>
         </View>
+      )}
+      {isOfferActive(new Date()) && (
+        <Text style={styles.offerRules}>
+          {OFFER.percent}% off up to {formatPrice(OFFER.maxDiscount)} on orders of {formatPrice(OFFER.minItemTotal)} or
+          more, till {OFFER.lastDay}.
+        </Text>
       )}
       <View style={styles.row}>
         <Text style={styles.label}>Delivery fee</Text>
@@ -54,6 +60,7 @@ const styles = StyleSheet.create({
   value: { fontSize: fontSize.body, fontFamily: fonts.medium, color: colors.text },
   saving: { fontSize: fontSize.body, fontFamily: fonts.semiBold, color: colors.primary },
   hint: { fontSize: fontSize.small, fontFamily: fonts.medium, color: colors.primary },
+  offerRules: { fontSize: fontSize.small, fontFamily: fonts.regular, color: colors.textLight },
   totalRow: { paddingTop: spacing.small, borderTopWidth: 1.5, borderTopColor: colors.border },
   totalLabel: { flex: 1, fontSize: fontSize.medium, fontFamily: fonts.semiBold, color: colors.text },
   totalValue: { fontSize: fontSize.medium, fontFamily: fonts.bold, color: colors.text },

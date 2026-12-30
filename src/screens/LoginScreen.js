@@ -1,25 +1,28 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import { KeyboardAvoidingView, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDispatch, useSelector } from 'react-redux';
 import ErrorText from '../components/ErrorText';
+import GoogleButton from '../components/GoogleButton';
+import HeroPhoto from '../components/HeroPhoto';
 import Logo from '../components/Logo';
 import PhoneInput from '../components/PhoneInput';
 import PrimaryButton from '../components/PrimaryButton';
 import TextLink from '../components/TextLink';
 import { clearError, sendOtp } from '../store/authSlice';
-import { colors, fonts, fontSize, radius, sizes, spacing } from '../theme';
+import { colors, fonts, fontSize, heroShare, radius, spacing } from '../theme';
 import { getPhoneError, isValidPhone } from '../utils/validation';
 
 export default function LoginScreen() {
   const insets = useSafeAreaInsets();
+  const { height } = useWindowDimensions();
   const dispatch = useDispatch();
   const { status, error } = useSelector((state) => state.auth);
   const [phone, setPhone] = useState('');
   const [isPhoneTouched, setIsPhoneTouched] = useState(false);
+  const [isGoogleNoticeVisible, setIsGoogleNoticeVisible] = useState(false);
 
   const phoneError = isPhoneTouched ? getPhoneError(phone) : '';
   const serverPhoneError = error?.field === 'phone' ? error.message : '';
@@ -46,19 +49,20 @@ export default function LoginScreen() {
     <KeyboardAvoidingView style={styles.screen} behavior="padding">
       <StatusBar style="light" />
       <ScrollView
-        contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + spacing.large }]}
+        contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + spacing.medium }]}
         keyboardShouldPersistTaps="handled"
+        alwaysBounceVertical={false}
       >
-        <View style={[styles.hero, { paddingTop: insets.top + spacing.large }]}>
+        <View style={[styles.hero, { minHeight: height * heroShare.login, paddingTop: insets.top + spacing.small }]}>
+          <HeroPhoto source={require('../../assets/food/hero-login.jpg')} shadeColor={colors.heroShadeDark} />
           <Logo />
           <Text style={styles.heroTitle}>Cravings Made Easy</Text>
           <Text style={styles.heroText}>Fresh ingredients, great taste, delivered to your door.</Text>
         </View>
 
         <View style={styles.form}>
-          <Ionicons name="leaf" size={sizes.icon + spacing.small} color={colors.primary} style={styles.leaf} />
           <Text style={styles.heading} accessibilityRole="header">
-            Good Food.{'\n'}Better Mood.
+            Good Food. Better Mood.
           </Text>
           <Text style={styles.intro}>
             Enter your mobile number to get started and explore delicious food near you.
@@ -81,16 +85,30 @@ export default function LoginScreen() {
           />
           <ErrorText message={error && !error.field ? error.message : ''} centered />
 
+          <View style={styles.orRow}>
+            <View style={styles.orLine} />
+            <Text style={styles.orText}>OR</Text>
+            <View style={styles.orLine} />
+          </View>
+          <GoogleButton onPress={() => setIsGoogleNoticeVisible(true)} />
+          {isGoogleNoticeVisible && (
+            <Text style={styles.smallText} accessibilityLiveRegion="polite">
+              Google login is coming soon
+            </Text>
+          )}
+
           <View style={styles.row}>
             <Text style={styles.smallText}>New to Tiffin?</Text>
             <TextLink title="Register" onPress={openRegister} />
           </View>
 
-          <Text style={styles.smallText}>By continuing, you agree to our</Text>
-          <View style={styles.row}>
-            <TextLink title="Terms of Service" onPress={() => router.push('/terms')} />
-            <Text style={styles.smallText}>and</Text>
-            <TextLink title="Privacy Policy" onPress={() => router.push('/privacy')} />
+          <View>
+            <Text style={styles.smallText}>By continuing, you agree to our</Text>
+            <View style={styles.row}>
+              <TextLink title="Terms of Service" onPress={() => router.push('/terms')} />
+              <Text style={styles.smallText}>and</Text>
+              <TextLink title="Privacy Policy" onPress={() => router.push('/privacy')} />
+            </View>
           </View>
         </View>
       </ScrollView>
@@ -102,33 +120,28 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { flexGrow: 1 },
   hero: {
-    minHeight: sizes.loginHero,
-    justifyContent: 'flex-end',
-    gap: spacing.small,
+    gap: spacing.tiny,
     paddingHorizontal: spacing.large,
-    paddingBottom: spacing.extraLarge + spacing.medium,
+    paddingBottom: spacing.medium,
+    overflow: 'hidden',
     backgroundColor: colors.primary,
     borderBottomLeftRadius: radius.hero,
     borderBottomRightRadius: radius.hero,
   },
   heroTitle: {
-    marginTop: spacing.large,
+    maxWidth: '50%',
     fontSize: fontSize.title,
     lineHeight: fontSize.title + spacing.small,
     fontFamily: fonts.bold,
     color: colors.onPrimary,
   },
-  heroText: { fontSize: fontSize.medium, fontFamily: fonts.regular, color: colors.onPrimary },
-  form: { padding: spacing.large, gap: spacing.medium },
-  leaf: { alignSelf: 'center' },
-  heading: {
-    fontSize: fontSize.title,
-    lineHeight: fontSize.title + spacing.small,
-    fontFamily: fonts.bold,
-    color: colors.text,
-    textAlign: 'center',
-  },
+  heroText: { maxWidth: '44%', fontSize: fontSize.body, fontFamily: fonts.regular, color: colors.onPrimary },
+  form: { paddingHorizontal: spacing.large, paddingTop: spacing.medium, gap: spacing.small },
+  heading: { fontSize: fontSize.heading, fontFamily: fonts.bold, color: colors.text, textAlign: 'center' },
   intro: { fontSize: fontSize.body, fontFamily: fonts.regular, color: colors.text, textAlign: 'center' },
+  orRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.medium },
+  orLine: { flex: 1, height: 1, backgroundColor: colors.textLight },
+  orText: { fontSize: fontSize.small, fontFamily: fonts.medium, color: colors.text },
   row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center' },
   smallText: { fontSize: fontSize.body, fontFamily: fonts.regular, color: colors.text, textAlign: 'center' },
 });

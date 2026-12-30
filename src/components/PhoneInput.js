@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
   box: {
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: sizes.button + spacing.tiny,
+    minHeight: sizes.button,
     borderWidth: 1.5,
     borderColor: colors.border,
     borderRadius: radius.round,
@@ -52,5 +52,5 @@ const styles = StyleSheet.create({
   boxError: { borderColor: colors.accent },
   code: { fontSize: fontSize.medium, fontFamily: fonts.medium, color: colors.text },
   separator: { width: 1.5, alignSelf: 'stretch', marginVertical: spacing.small, backgroundColor: colors.border },
-  input: { flex: 1, minHeight: sizes.button, fontSize: fontSize.medium, fontFamily: fonts.regular, color: colors.text },
+  input: { flex: 1, alignSelf: 'stretch', fontSize: fontSize.medium, fontFamily: fonts.regular, color: colors.text },
 });

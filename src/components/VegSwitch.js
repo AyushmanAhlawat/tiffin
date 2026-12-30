@@ -1,4 +1,4 @@
-import { StyleSheet, Switch, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import VegMark from './VegMark';
 import { setVegOnly } from '../store/filtersSlice';
@@ -9,31 +9,32 @@ export default function VegSwitch() {
   const vegOnly = useSelector((state) => state.filters.vegOnly);
 
   return (
-    <View style={styles.box}>
+    <Pressable
+      onPress={() => dispatch(setVegOnly(!vegOnly))}
+      accessibilityRole="switch"
+      accessibilityLabel="Show only veg"
+      accessibilityState={{ checked: vegOnly }}
+      style={({ pressed }) => [styles.pill, vegOnly && styles.pillOn, pressed && styles.pressed]}
+    >
       <VegMark isVeg />
-      <Text style={styles.label}>Veg</Text>
-      <Switch
-        value={vegOnly}
-        onValueChange={(value) => dispatch(setVegOnly(value))}
-        trackColor={{ false: colors.textLight, true: colors.primary }}
-        thumbColor={colors.card}
-        accessibilityLabel="Show only veg"
-      />
-    </View>
+      <Text style={[styles.label, vegOnly && styles.labelOn]}>Veg</Text>
+    </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  box: {
+  pill: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.tiny,
-    minHeight: sizes.button,
-    paddingLeft: spacing.medium,
-    paddingRight: spacing.small,
+    height: sizes.button,
+    paddingHorizontal: spacing.small + spacing.tiny,
     borderRadius: radius.round,
     backgroundColor: colors.card,
     ...shadow,
   },
+  pillOn: { backgroundColor: colors.primary },
+  pressed: { opacity: 0.85 },
   label: { fontSize: fontSize.body, fontFamily: fonts.semiBold, color: colors.text },
+  labelOn: { color: colors.onPrimary },
 });

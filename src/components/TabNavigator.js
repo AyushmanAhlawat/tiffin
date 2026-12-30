@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router';
 import { StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, fonts, fontSize, radius, shadow, sizes, spacing } from '../theme';
+import { colors, fonts, fontSize, radius, shadow, sizes } from '../theme';
 
 const tabs = [
   { name: 'home', title: 'Home', icon: 'home' },
@@ -21,7 +21,7 @@ export default function TabNavigator() {
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textLight,
-        tabBarStyle: [styles.bar, { height: sizes.tabBar + insets.bottom, paddingBottom: insets.bottom + spacing.tiny }],
+        tabBarStyle: [styles.bar, { height: sizes.tabBar + insets.bottom }],
         tabBarLabelStyle: styles.label,
         sceneStyle: styles.scene,
       }}
@@ -48,7 +48,6 @@ const styles = StyleSheet.create({
     borderTopWidth: 0,
     borderTopLeftRadius: radius.large,
     borderTopRightRadius: radius.large,
-    paddingTop: spacing.tiny,
     ...shadow,
   },
   label: { fontSize: fontSize.small, fontFamily: fonts.medium },

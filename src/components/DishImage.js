@@ -15,7 +15,7 @@ export default function DishImage({ image, size = 'large' }) {
     );
   }
 
-  return <Image source={image} style={sizeStyle} resizeMode="cover" />;
+  return <Image source={image} style={[styles.tile, sizeStyle]} resizeMode="cover" />;
 }
 
 const styles = StyleSheet.create({

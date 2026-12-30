@@ -2,10 +2,10 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { colors, fonts, fontSize, radius, shadow, sizes, spacing } from '../theme';
 
-const PLACEHOLDER = 'Search for pizza, pasta, coffee...';
+const PLACEHOLDER = 'Search food or restaurants';
 
 export default function SearchBar({ value, onChange, onPress }) {
-  const icon = <Ionicons name="search" size={sizes.icon} color={colors.primary} />;
+  const icon = <Ionicons name="search" size={sizes.smallIcon} color={colors.primary} />;
 
   if (onPress) {
     return (
@@ -41,8 +41,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     minHeight: sizes.button,
-    paddingHorizontal: spacing.medium,
-    gap: spacing.small,
+    paddingHorizontal: spacing.small + spacing.tiny,
+    gap: spacing.tiny,
     borderRadius: radius.round,
     backgroundColor: colors.card,
     ...shadow,

@@ -8,6 +8,10 @@ export const colors = {
   subtle: '#E8E9DC',
   border: '#E8E9DC',
   textLight: '#77776C',
+  heroShadeDark: 'rgba(41, 40, 32, 0.36)',
+  heroShadeLight: 'rgba(245, 240, 232, 0.44)',
+  googleBorder: '#747775',
+  googleText: '#1F1F1F',
 };
 
 export const fonts = {
@@ -44,12 +48,11 @@ export const shadow = {
 
 export const sizes = {
   touch: 48,
-  tabBar: 76,
+  tabBar: 56,
   button: 52,
   icon: 22,
   smallIcon: 16,
   otpBox: 56,
-  loginHero: 300,
   dishImage: 150,
   popularCard: 156,
   popularImage: 112,
@@ -62,3 +65,5 @@ export const sizes = {
   vegDot: 8,
   avatar: 96,
 };
+
+export const heroShare = { login: 0.35 };

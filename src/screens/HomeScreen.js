@@ -62,8 +62,8 @@ const styles = StyleSheet.create({
   searchRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.small,
-    marginTop: -(sizes.button / 2 + spacing.medium),
+    gap: spacing.tiny,
+    marginTop: -(sizes.button / 2),
     paddingHorizontal: spacing.medium,
   },
   restaurantList: { gap: spacing.medium, paddingHorizontal: spacing.medium },

@@ -125,7 +125,7 @@ export default function SearchScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  searchRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.small, paddingHorizontal: spacing.medium },
+  searchRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.tiny, paddingHorizontal: spacing.medium },
   popular: { gap: spacing.small, paddingTop: spacing.small },
   popularList: { flexGrow: 0 },
   popularRow: { alignItems: 'flex-start', gap: spacing.medium, paddingHorizontal: spacing.medium, paddingVertical: spacing.small },

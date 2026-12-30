@@ -8,7 +8,7 @@ const restaurants = [
     priceForTwo: 600,
     isPureVeg: false,
     area: 'Sector 18',
-    image: { emoji: '🍛' },
+    image: require('../../assets/food/chole-bhature.jpg'),
   },
   {
     id: 'malligai-idli-house',
@@ -19,7 +19,7 @@ const restaurants = [
     priceForTwo: 300,
     isPureVeg: true,
     area: 'Sector 62',
-    image: { emoji: '🥞' },
+    image: require('../../assets/food/idli-sambar.jpg'),
   },
   {
     id: 'chandni-mithai-ghar',
@@ -30,7 +30,7 @@ const restaurants = [
     priceForTwo: 350,
     isPureVeg: true,
     area: 'Sector 50',
-    image: { emoji: '🍬' },
+    image: require('../../assets/food/kaju-katli.jpg'),
   },
   {
     id: 'olive-lane-cafe',
@@ -41,7 +41,7 @@ const restaurants = [
     priceForTwo: 800,
     isPureVeg: false,
     area: 'Sector 104',
-    image: { emoji: '🍕' },
+    image: require('../../assets/food/margherita-pizza.jpg'),
   },
   {
     id: 'jade-bowl-kitchen',
@@ -52,7 +52,7 @@ const restaurants = [
     priceForTwo: 500,
     isPureVeg: false,
     area: 'Sector 76',
-    image: { emoji: '🍜' },
+    image: require('../../assets/food/hakka-noodles.jpg'),
   },
   {
     id: 'cactus-moon-taqueria',
@@ -85,7 +85,7 @@ const restaurants = [
     priceForTwo: 1200,
     isPureVeg: false,
     area: 'Sector 128',
-    image: { emoji: '🍣' },
+    image: require('../../assets/food/veg-maki.jpg'),
   },
   {
     id: 'zaatar-grill-house',
@@ -107,7 +107,7 @@ const restaurants = [
     priceForTwo: 450,
     isPureVeg: true,
     area: 'Sector 93',
-    image: { emoji: '🧁' },
+    image: require('../../assets/food/chocolate-cake.jpg'),
   },
 ];
 

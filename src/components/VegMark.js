@@ -28,6 +28,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.small / 2,
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: colors.card,
   },
   dot: { width: sizes.vegDot, height: sizes.vegDot, borderRadius: radius.round, backgroundColor: colors.primary },
 });

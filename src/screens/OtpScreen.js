@@ -47,7 +47,7 @@ export default function OtpScreen() {
       <StatusBar style="dark" />
       <ScreenHeader title="Verify your number" />
       <KeyboardAvoidingView style={styles.screen} behavior="padding">
-        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" alwaysBounceVertical={false}>
           <View>
             <Text style={styles.message}>Enter the 6-digit code sent to</Text>
             <Text style={styles.phone}>

@@ -60,7 +60,7 @@ export default function RegisterScreen() {
       <StatusBar style="dark" />
       <ScreenHeader title="Create account" />
       <KeyboardAvoidingView style={styles.screen} behavior="padding">
-        <ScrollView contentContainerStyle={styles.form} keyboardShouldPersistTaps="handled">
+        <ScrollView contentContainerStyle={styles.form} keyboardShouldPersistTaps="handled" alwaysBounceVertical={false}>
           <Text style={styles.intro}>Order home-style meals in a few taps. We will send an OTP to verify your number.</Text>
 
           <TextField
