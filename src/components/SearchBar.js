@@ -11,11 +11,11 @@ export default function SearchBar({ value, onChange }) {
         style={styles.input}
         value={value}
         onChangeText={onChange}
-        placeholder="Search dishes"
+        placeholder="Search restaurants or cuisines"
         placeholderTextColor={colors.textLight}
         returnKeyType="search"
         autoCorrect={false}
-        accessibilityLabel="Search dishes"
+        accessibilityLabel="Search restaurants or cuisines"
       />
     </View>
   );

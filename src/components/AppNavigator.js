@@ -25,6 +25,7 @@ export default function AppNavigator() {
       </Stack.Protected>
       <Stack.Protected guard={isLoggedIn} redirectTo="index">
         <Stack.Screen name="home" />
+        <Stack.Screen name="restaurant/[id]" />
         <Stack.Screen name="cart" />
       </Stack.Protected>
     </Stack>

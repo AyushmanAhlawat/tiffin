@@ -30,7 +30,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: colors.primary,
   },
-  pressed: { backgroundColor: colors.primaryDark },
+  pressed: { backgroundColor: colors.primaryPressed },
   disabled: { backgroundColor: colors.disabled },
   title: { fontSize: fontSize.medium, fontWeight: '700', color: colors.onPrimary, textAlign: 'center' },
   titleDisabled: { color: colors.textLight },

@@ -6,28 +6,34 @@ import { useDispatch, useSelector } from 'react-redux';
 import CartBar from '../components/CartBar';
 import CategoryChips from '../components/CategoryChips';
 import EmptyState from '../components/EmptyState';
-import ProductCard from '../components/ProductCard';
+import RestaurantCard from '../components/RestaurantCard';
 import SearchBar from '../components/SearchBar';
 import TextLink from '../components/TextLink';
-import products from '../data/products';
+import restaurants from '../data/restaurants';
 import { logout } from '../store/authSlice';
 import { colors, fontSize, spacing } from '../theme';
 
 const ALL = 'All';
-const categories = [ALL, ...new Set(products.map((product) => product.category))];
+const cuisines = [ALL, ...new Set(restaurants.flatMap((restaurant) => restaurant.cuisines))];
+
+function matchesSearch(restaurant, searchText) {
+  return (
+    restaurant.name.toLowerCase().includes(searchText) ||
+    restaurant.cuisines.some((cuisine) => cuisine.toLowerCase().includes(searchText))
+  );
+}
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const dispatch = useDispatch();
   const user = useSelector((state) => state.auth.user);
   const [search, setSearch] = useState('');
-  const [category, setCategory] = useState(ALL);
+  const [cuisine, setCuisine] = useState(ALL);
 
   const searchText = search.trim().toLowerCase();
-  const visibleProducts = products.filter(
-    (product) =>
-      (category === ALL || product.category === category) &&
-      product.name.toLowerCase().includes(searchText),
+  const visibleRestaurants = restaurants.filter(
+    (restaurant) =>
+      (cuisine === ALL || restaurant.cuisines.includes(cuisine)) && matchesSearch(restaurant, searchText),
   );
 
   function confirmLogout() {
@@ -39,7 +45,7 @@ export default function HomeScreen() {
 
   function clearFilters() {
     setSearch('');
-    setCategory(ALL);
+    setCuisine(ALL);
   }
 
   return (
@@ -56,21 +62,21 @@ export default function HomeScreen() {
       </View>
 
       <SearchBar value={search} onChange={setSearch} />
-      <CategoryChips categories={categories} selected={category} onSelect={setCategory} />
+      <CategoryChips categories={cuisines} selected={cuisine} onSelect={setCuisine} />
 
       <FlatList
-        data={visibleProducts}
-        keyExtractor={(product) => product.id}
-        renderItem={({ item }) => <ProductCard product={item} />}
+        data={visibleRestaurants}
+        keyExtractor={(restaurant) => restaurant.id}
+        renderItem={({ item }) => <RestaurantCard restaurant={item} />}
         contentContainerStyle={[styles.list, { paddingBottom: insets.bottom + spacing.large }]}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         ListEmptyComponent={
           <EmptyState
             emoji="🍽️"
-            title="No dishes found"
-            message="Try another dish name or category."
-            buttonTitle="Show all dishes"
+            title="No restaurants found"
+            message="Try another restaurant name or cuisine."
+            buttonTitle="Show all restaurants"
             onPress={clearFilters}
           />
         }

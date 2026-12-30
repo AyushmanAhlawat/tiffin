@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.medium,
     backgroundColor: colors.primary,
   },
-  pressed: { backgroundColor: colors.primaryDark },
+  pressed: { backgroundColor: colors.primaryPressed },
   count: { fontSize: fontSize.small, fontWeight: '600', color: colors.onPrimary },
   total: { fontSize: fontSize.large, fontWeight: '700', color: colors.onPrimary },
   action: { fontSize: fontSize.medium, fontWeight: '700', color: colors.onPrimary },

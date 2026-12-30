@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
   },
   button: { width: sizes.touch, minHeight: sizes.touch, alignItems: 'center', justifyContent: 'center' },
-  pressed: { backgroundColor: colors.primaryDark, borderRadius: radius.medium },
+  pressed: { backgroundColor: colors.primaryPressed, borderRadius: radius.medium },
   sign: { fontSize: fontSize.heading, fontWeight: '700', color: colors.onPrimary },
   signDisabled: { opacity: 0.4 },
   quantity: { flex: 1, textAlign: 'center', fontSize: fontSize.medium, fontWeight: '700', color: colors.onPrimary },

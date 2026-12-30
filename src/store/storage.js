@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SecureStore from 'expo-secure-store';
-import products from '../data/products';
+import { findProduct } from '../data/products';
+import { canAddToCart } from '../utils/cart';
 import { getEmailError, getNameError, isValidPhone, isValidQuantity } from '../utils/validation';
 
 const USER_KEY = 'tiffin.user';
@@ -17,13 +18,14 @@ function isValidUser(user) {
   );
 }
 
-function keepKnownDishes(saved) {
+function cleanSavedCart(saved) {
   const quantities = {};
   if (saved === null || typeof saved !== 'object') return quantities;
 
-  products.forEach((product) => {
-    if (isValidQuantity(saved[product.id])) {
-      quantities[product.id] = saved[product.id];
+  Object.keys(saved).forEach((productId) => {
+    const product = findProduct(productId);
+    if (product && isValidQuantity(saved[productId]) && canAddToCart(quantities, product)) {
+      quantities[product.id] = saved[productId];
     }
   });
   return quantities;
@@ -48,7 +50,7 @@ export async function deleteSavedUser() {
 
 export async function readSavedCart() {
   try {
-    return keepKnownDishes(JSON.parse(await AsyncStorage.getItem(CART_KEY)));
+    return cleanSavedCart(JSON.parse(await AsyncStorage.getItem(CART_KEY)));
   } catch {
     return {};
   }

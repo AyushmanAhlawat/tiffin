@@ -1,6 +1,6 @@
 export const colors = {
   primary: '#1F7A4D',
-  primaryDark: '#155C39',
+  primaryPressed: '#155C39',
   primaryLight: '#E6F2EB',
   onPrimary: '#FFFFFF',
   text: '#1C1C1C',
@@ -12,15 +12,15 @@ export const colors = {
   error: '#B3261E',
   veg: '#1E8E3E',
   nonVeg: '#A33A16',
-  tileSaffron: '#FCE3C2',
-  tileGreen: '#DCEFD8',
-  tileRed: '#F8D8D2',
-  tileYellow: '#FFF0C2',
-  tileBrown: '#EEDFCC',
-  tileBlue: '#DCE8F5',
+  tile1: '#FCE3C2',
+  tile2: '#DCEFD8',
+  tile3: '#F8D8D2',
+  tile4: '#FFF0C2',
+  tile5: '#EEDFCC',
+  tile6: '#DCE8F5',
 };
 
-export const spacing = { tiny: 4, small: 8, medium: 16, large: 24, extraLarge: 32 };
+export const spacing = { tiny: 4, small: 8, medium: 16, large: 24 };
 
 export const fontSize = {
   small: 13,

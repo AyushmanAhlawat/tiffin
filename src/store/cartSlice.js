@@ -1,4 +1,6 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { findProduct } from '../data/products';
+import { canAddToCart } from '../utils/cart';
 import { isValidQuantity } from '../utils/validation';
 import { readSavedCart } from './storage';
 
@@ -11,11 +13,12 @@ const cartSlice = createSlice({
   initialState: { quantities: {} },
   reducers: {
     addItem(state, action) {
-      const productId = action.payload;
-      const nextQuantity = (state.quantities[productId] ?? 0) + 1;
+      const product = findProduct(action.payload);
+      if (!product || !canAddToCart(state.quantities, product)) return;
 
+      const nextQuantity = (state.quantities[product.id] ?? 0) + 1;
       if (isValidQuantity(nextQuantity)) {
-        state.quantities[productId] = nextQuantity;
+        state.quantities[product.id] = nextQuantity;
       }
     },
     removeItem(state, action) {
@@ -29,6 +32,12 @@ const cartSlice = createSlice({
         state.quantities[productId] = quantity - 1;
       }
     },
+    replaceCart(state, action) {
+      const product = findProduct(action.payload);
+      if (product) {
+        state.quantities = { [product.id]: 1 };
+      }
+    },
     emptyCart(state) {
       state.quantities = {};
     },
@@ -40,5 +49,5 @@ const cartSlice = createSlice({
   },
 });
 
-export const { addItem, removeItem, emptyCart } = cartSlice.actions;
+export const { addItem, removeItem, replaceCart, emptyCart } = cartSlice.actions;
 export default cartSlice.reducer;

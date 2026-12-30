@@ -1,19 +1,25 @@
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { FlatList, StyleSheet, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useSelector } from 'react-redux';
 import BillSummary from '../components/BillSummary';
 import CartItem from '../components/CartItem';
+import DishImage from '../components/DishImage';
 import EmptyState from '../components/EmptyState';
 import ScreenHeader from '../components/ScreenHeader';
 import TextLink from '../components/TextLink';
-import { selectBill, selectCartLines } from '../store/cartSelectors';
-import { colors, spacing } from '../theme';
+import { selectBill, selectCartLines, selectCartRestaurant } from '../store/cartSelectors';
+import { colors, fontSize, radius, spacing } from '../theme';
 
 export default function CartScreen() {
   const lines = useSelector(selectCartLines);
   const bill = useSelector(selectBill);
+  const restaurant = useSelector(selectCartRestaurant);
+
+  function openRestaurant() {
+    router.dismissTo({ pathname: '/restaurant/[id]', params: { id: restaurant.id } });
+  }
 
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'bottom']}>
@@ -26,6 +32,22 @@ export default function CartScreen() {
           <CartItem product={item.product} quantity={item.quantity} lineTotal={item.lineTotal} />
         )}
         contentContainerStyle={styles.list}
+        ListHeaderComponent={
+          restaurant && (
+            <Pressable
+              onPress={openRestaurant}
+              accessibilityRole="button"
+              accessibilityLabel={`Open ${restaurant.name}`}
+              style={({ pressed }) => [styles.restaurant, pressed && styles.pressed]}
+            >
+              <DishImage image={restaurant.image} compact />
+              <View style={styles.restaurantText}>
+                <Text style={styles.restaurantName}>{restaurant.name}</Text>
+                <Text style={styles.restaurantLink}>View menu ›</Text>
+              </View>
+            </Pressable>
+          )
+        }
         ListFooterComponent={
           lines.length > 0 && (
             <View style={styles.footer}>
@@ -52,4 +74,16 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   list: { flexGrow: 1, paddingHorizontal: spacing.medium, paddingBottom: spacing.large },
   footer: { gap: spacing.medium, paddingTop: spacing.small },
+  restaurant: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.medium,
+    padding: spacing.small,
+    borderRadius: radius.large,
+    backgroundColor: colors.surface,
+  },
+  pressed: { backgroundColor: colors.primaryLight },
+  restaurantText: { flex: 1, gap: spacing.tiny },
+  restaurantName: { fontSize: fontSize.large, fontWeight: '700', color: colors.text },
+  restaurantLink: { fontSize: fontSize.body, fontWeight: '700', color: colors.primary },
 });

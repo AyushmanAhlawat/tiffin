@@ -1,6 +1,8 @@
 import { createSelector } from '@reduxjs/toolkit';
 import products from '../data/products';
+import { findRestaurant } from '../data/restaurants';
 import { getBill } from '../utils/bill';
+import { getCartRestaurantId } from '../utils/cart';
 
 export function selectQuantity(state, productId) {
   return state.cart.quantities[productId] ?? 0;
@@ -8,6 +10,10 @@ export function selectQuantity(state, productId) {
 
 function selectQuantities(state) {
   return state.cart.quantities;
+}
+
+export function selectCartRestaurant(state) {
+  return findRestaurant(getCartRestaurantId(state.cart.quantities)) ?? null;
 }
 
 export const selectCartLines = createSelector([selectQuantities], (quantities) =>

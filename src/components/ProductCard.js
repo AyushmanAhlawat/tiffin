@@ -1,16 +1,36 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import DishImage from './DishImage';
 import QuantityStepper from './QuantityStepper';
+import RatingBadge from './RatingBadge';
 import VegMark from './VegMark';
-import { selectQuantity } from '../store/cartSelectors';
-import { addItem, removeItem } from '../store/cartSlice';
+import { findRestaurant } from '../data/restaurants';
+import { selectCartRestaurant, selectQuantity } from '../store/cartSelectors';
+import { addItem, removeItem, replaceCart } from '../store/cartSlice';
 import { colors, fontSize, radius, sizes, spacing } from '../theme';
 import { formatPrice } from '../utils/format';
 
 export default function ProductCard({ product }) {
   const dispatch = useDispatch();
   const quantity = useSelector((state) => selectQuantity(state, product.id));
+  const cartRestaurant = useSelector(selectCartRestaurant);
+
+  function handleAdd() {
+    if (!cartRestaurant || cartRestaurant.id === product.restaurantId) {
+      dispatch(addItem(product.id));
+      return;
+    }
+
+    const newRestaurant = findRestaurant(product.restaurantId);
+    Alert.alert(
+      'Replace cart items?',
+      `Your cart has dishes from ${cartRestaurant.name}. Remove them and add this dish from ${newRestaurant.name}?`,
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'Replace', style: 'destructive', onPress: () => dispatch(replaceCart(product.id)) },
+      ],
+    );
+  }
 
   return (
     <View style={styles.card}>
@@ -25,13 +45,11 @@ export default function ProductCard({ product }) {
       <View style={styles.footer}>
         <View style={styles.priceColumn}>
           <Text style={styles.price}>{formatPrice(product.price)}</Text>
-          <View style={styles.rating} accessible accessibilityLabel={`Rated ${product.rating} out of 5`}>
-            <Text style={styles.ratingText}>★ {product.rating.toFixed(1)}</Text>
-          </View>
+          <RatingBadge rating={product.rating} />
         </View>
         {quantity === 0 ? (
           <Pressable
-            onPress={() => dispatch(addItem(product.id))}
+            onPress={handleAdd}
             accessibilityRole="button"
             accessibilityLabel={`Add ${product.name} to cart`}
             style={({ pressed }) => [styles.addButton, pressed && styles.addPressed]}
@@ -73,13 +91,6 @@ const styles = StyleSheet.create({
   },
   priceColumn: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.small },
   price: { fontSize: fontSize.large, fontWeight: '700', color: colors.text },
-  rating: {
-    paddingHorizontal: spacing.small,
-    paddingVertical: spacing.tiny,
-    borderRadius: radius.small,
-    backgroundColor: colors.primary,
-  },
-  ratingText: { fontSize: fontSize.small, fontWeight: '700', color: colors.onPrimary },
   addButton: {
     width: sizes.stepperWidth,
     minHeight: sizes.touch,
@@ -90,6 +101,6 @@ const styles = StyleSheet.create({
     borderRadius: radius.medium,
     backgroundColor: colors.primaryLight,
   },
-  addPressed: { backgroundColor: colors.border },
+  addPressed: { backgroundColor: colors.background },
   addText: { fontSize: fontSize.medium, fontWeight: '800', color: colors.primary },
 });
