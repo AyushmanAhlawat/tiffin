@@ -12,6 +12,7 @@ const fontFiles = {
   [fonts.medium]: require('../../assets/fonts/Poppins-Medium.ttf'),
   [fonts.semiBold]: require('../../assets/fonts/Poppins-SemiBold.ttf'),
   [fonts.bold]: require('../../assets/fonts/Poppins-Bold.ttf'),
+  [fonts.handwritten]: require('../../assets/fonts/Caveat-Bold.ttf'),
   ...Ionicons.font,
 };
 

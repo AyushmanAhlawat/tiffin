@@ -2,7 +2,7 @@ import { StatusBar } from 'expo-status-bar';
 import { ScrollView, StyleSheet, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import ScreenHeader from './ScreenHeader';
-import { colors, fonts, fontSize, radius, spacing } from '../theme';
+import { cardStyle, colors, fonts, fontSize, spacing } from '../theme';
 
 export default function InfoPage({ title, paragraphs }) {
   return (
@@ -22,12 +22,6 @@ export default function InfoPage({ title, paragraphs }) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  content: {
-    gap: spacing.medium,
-    margin: spacing.medium,
-    padding: spacing.large,
-    borderRadius: radius.large,
-    backgroundColor: colors.card,
-  },
+  content: { ...cardStyle, gap: spacing.medium, margin: spacing.medium, padding: spacing.large },
   paragraph: { fontSize: fontSize.body, lineHeight: fontSize.body + spacing.small, fontFamily: fonts.regular, color: colors.text },
 });

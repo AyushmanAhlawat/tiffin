@@ -14,13 +14,13 @@ export function isOfferActive(now) {
   return now < OFFER.endsAt;
 }
 
-function getDiscount(itemTotal, now) {
-  if (!isOfferActive(now) || itemTotal < OFFER.minItemTotal) return 0;
+function getDiscount(itemTotal, isOfferOn) {
+  if (!isOfferOn || itemTotal < OFFER.minItemTotal) return 0;
   return Math.min(Math.round((itemTotal * OFFER.percent) / 100), OFFER.maxDiscount);
 }
 
-export function getBill(itemTotal, now) {
-  const discount = getDiscount(itemTotal, now);
+export function getBill(itemTotal, isOfferOn) {
+  const discount = getDiscount(itemTotal, isOfferOn);
   const deliveryFee = itemTotal >= FREE_DELIVERY_FROM ? 0 : DELIVERY_FEE;
   const gst = Math.round(((itemTotal - discount) * GST_PERCENT) / 100);
 

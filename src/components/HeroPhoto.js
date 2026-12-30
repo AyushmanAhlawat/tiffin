@@ -1,27 +1,9 @@
-import { useState } from 'react';
-import { Image, StyleSheet, View } from 'react-native';
+import { Image, StyleSheet } from 'react-native';
 
-export default function HeroPhoto({ source, shadeColor }) {
-  const [photoSize, setPhotoSize] = useState(0);
-
-  function handleLayout(event) {
-    const { width, height } = event.nativeEvent.layout;
-    setPhotoSize(Math.max(width, height));
-  }
-
-  return (
-    <View style={styles.frame} onLayout={handleLayout}>
-      <Image
-        source={source}
-        style={[styles.photo, { width: photoSize, height: photoSize }]}
-        accessibilityIgnoresInvertColors
-      />
-      <View style={[styles.frame, { backgroundColor: shadeColor }]} />
-    </View>
-  );
+export default function HeroPhoto({ source }) {
+  return <Image source={source} style={styles.photo} resizeMode="cover" accessibilityIgnoresInvertColors />;
 }
 
 const styles = StyleSheet.create({
-  frame: { ...StyleSheet.absoluteFillObject },
-  photo: { position: 'absolute', right: 0, bottom: 0 },
+  photo: { position: 'absolute', left: 0, bottom: 0, width: '100%', aspectRatio: 1, minHeight: '100%' },
 });

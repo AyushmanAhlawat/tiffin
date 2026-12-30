@@ -12,7 +12,7 @@ import PrimaryButton from '../components/PrimaryButton';
 import ScreenHeader from '../components/ScreenHeader';
 import TextLink from '../components/TextLink';
 import { removeAddress } from '../store/addressSlice';
-import { colors, radius, shadow, spacing } from '../theme';
+import { cardStyle, colors, spacing } from '../theme';
 
 export default function AddressScreen() {
   const dispatch = useDispatch();
@@ -91,10 +91,5 @@ export default function AddressScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { gap: spacing.medium, padding: spacing.large, paddingTop: spacing.small },
-  card: {
-    padding: spacing.large,
-    borderRadius: radius.large,
-    backgroundColor: colors.card,
-    ...shadow,
-  },
+  card: cardStyle,
 });

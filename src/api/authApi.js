@@ -10,22 +10,18 @@ import {
   isValidPhone,
   isValidUserId,
 } from '../utils/validation';
+import { wait } from './wait';
 
 const ACCOUNTS_KEY = 'tiffin.accounts';
 const READY_ACCOUNT = { id: 'user-aarav', name: 'Aarav Sharma', email: 'aarav@example.com', phone: '9876543210' };
 const CORRECT_OTP = '123456';
 const FAILING_PHONE = '9999999999';
-const WAIT_MS = 1000;
 const OTP_LIFETIME_MS = 5 * 60 * 1000;
 const RESEND_WAIT_MS = 30 * 1000;
 const MAX_WRONG_TRIES = 5;
 const TOO_MANY_TRIES = 'Too many wrong tries. Please request a new OTP.';
 
 const otpRecords = {};
-
-function wait() {
-  return new Promise((resolve) => setTimeout(resolve, WAIT_MS));
-}
 
 function isValidAccount(account) {
   return (
@@ -70,14 +66,17 @@ function findAccountById(accounts, userId) {
   return account;
 }
 
-function checkProfile(accounts, { id, name, email, phone }) {
-  findAccountById(accounts, id);
-
+function checkNameAndEmail(name, email) {
   const nameError = getNameError(name);
   if (nameError) throw friendlyError(nameError, 'name');
 
   const emailError = getEmailError(email);
   if (emailError) throw friendlyError(emailError, 'email');
+}
+
+function checkProfile(accounts, { id, name, email, phone }) {
+  findAccountById(accounts, id);
+  checkNameAndEmail(name, email);
 
   const phoneError = getPhoneError(phone);
   if (phoneError) throw friendlyError(phoneError, 'phone');
@@ -113,12 +112,7 @@ async function checkDetails({ mode, id, name, email, phone }) {
 
   if (mode !== 'register') throw new Error('Unknown mode');
 
-  const nameError = getNameError(name);
-  if (nameError) throw friendlyError(nameError, 'name');
-
-  const emailError = getEmailError(email);
-  if (emailError) throw friendlyError(emailError, 'email');
-
+  checkNameAndEmail(name, email);
   if (isTaken(accounts, 'phone', phone)) {
     throw friendlyError('This number is already registered', 'phone', 'taken');
   }

@@ -9,7 +9,7 @@ import EmptyState from '../components/EmptyState';
 import OrderItemRow from '../components/OrderItemRow';
 import ScreenHeader from '../components/ScreenHeader';
 import { selectOrder } from '../store/orderSelectors';
-import { colors, fonts, fontSize, radius, shadow, sizes, spacing } from '../theme';
+import { cardStyle, colors, fonts, fontSize, sizes, spacing } from '../theme';
 import { formatDateTime } from '../utils/format';
 
 export default function OrderDetailsScreen() {
@@ -88,13 +88,7 @@ export default function OrderDetailsScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { gap: spacing.medium, paddingHorizontal: spacing.medium, paddingBottom: spacing.large },
-  card: {
-    gap: spacing.small,
-    padding: spacing.medium,
-    borderRadius: radius.large,
-    backgroundColor: colors.card,
-    ...shadow,
-  },
+  card: { ...cardStyle, gap: spacing.small },
   restaurant: { fontSize: fontSize.large, fontFamily: fonts.semiBold, color: colors.text },
   date: { fontSize: fontSize.body, fontFamily: fonts.regular, color: colors.textLight },
   statusRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.small },

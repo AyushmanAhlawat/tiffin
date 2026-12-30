@@ -8,7 +8,7 @@ import EmptyState from '../components/EmptyState';
 import PrimaryButton from '../components/PrimaryButton';
 import TextLink from '../components/TextLink';
 import { selectOrder } from '../store/orderSelectors';
-import { colors, fonts, fontSize, radius, shadow, sizes, spacing } from '../theme';
+import { cardStyle, colors, fonts, fontSize, radius, shadow, sizes, spacing } from '../theme';
 import { formatPrice } from '../utils/format';
 
 export default function OrderPlacedScreen() {
@@ -94,15 +94,7 @@ const styles = StyleSheet.create({
   },
   title: { fontSize: fontSize.title, fontFamily: fonts.bold, color: colors.text, textAlign: 'center' },
   message: { fontSize: fontSize.body, fontFamily: fonts.regular, color: colors.text, textAlign: 'center' },
-  card: {
-    alignSelf: 'stretch',
-    gap: spacing.small,
-    marginTop: spacing.medium,
-    padding: spacing.medium,
-    borderRadius: radius.large,
-    backgroundColor: colors.card,
-    ...shadow,
-  },
+  card: { ...cardStyle, alignSelf: 'stretch', gap: spacing.small, marginTop: spacing.medium },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.medium },
   label: { fontSize: fontSize.body, fontFamily: fonts.regular, color: colors.textLight },
   value: { flexShrink: 1, fontSize: fontSize.body, fontFamily: fonts.semiBold, color: colors.text, textAlign: 'right' },

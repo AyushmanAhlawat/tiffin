@@ -8,8 +8,6 @@ export const colors = {
   subtle: '#E8E9DC',
   border: '#E8E9DC',
   textLight: '#77776C',
-  heroShadeDark: 'rgba(41, 40, 32, 0.36)',
-  heroShadeLight: 'rgba(245, 240, 232, 0.44)',
   googleBorder: '#747775',
   googleText: '#1F1F1F',
 };
@@ -19,9 +17,10 @@ export const fonts = {
   medium: 'Poppins-Medium',
   semiBold: 'Poppins-SemiBold',
   bold: 'Poppins-Bold',
+  handwritten: 'Caveat-Bold',
 };
 
-export const spacing = { tiny: 4, small: 8, medium: 16, large: 24, extraLarge: 32 };
+export const spacing = { tiny: 4, small: 8, medium: 16, large: 24 };
 
 export const fontSize = {
   small: 13,
@@ -31,6 +30,7 @@ export const fontSize = {
   large: 19,
   heading: 22,
   title: 28,
+  handwritten: 42,
   otpDigit: 22,
   emojiSmall: 32,
   emojiLarge: 56,
@@ -44,6 +44,13 @@ export const shadow = {
   shadowRadius: 12,
   shadowOffset: { width: 0, height: 4 },
   elevation: 3,
+};
+
+export const cardStyle = {
+  padding: spacing.medium,
+  borderRadius: radius.large,
+  backgroundColor: colors.card,
+  ...shadow,
 };
 
 export const sizes = {
@@ -66,6 +73,7 @@ export const sizes = {
   avatar: 80,
   successCircle: 96,
   successIcon: 56,
+  heroCurve: 800,
+  heroCurveEdge: 48,
+  leaf: 64,
 };
-
-export const heroShare = { login: 0.35 };

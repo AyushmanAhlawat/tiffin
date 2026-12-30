@@ -65,7 +65,7 @@ export function isValidQuantity(quantity) {
   return Number.isInteger(quantity) && quantity >= 1 && quantity <= MAX_QUANTITY;
 }
 
-export function getHouseError(text) {
+function getHouseError(text) {
   const house = cleanText(text);
 
   if (house.length === 0) return 'Enter your house or flat';
@@ -81,7 +81,7 @@ export function getAreaError(text) {
   return '';
 }
 
-export function getLandmarkError(text) {
+function getLandmarkError(text) {
   return cleanText(text).length > 100 ? 'Landmark must be up to 100 characters' : '';
 }
 
@@ -94,7 +94,7 @@ export function getCityError(text) {
   return '';
 }
 
-export function getPincodeError(text) {
+function getPincodeError(text) {
   const pincode = cleanText(text);
 
   if (pincode.length === 0) return 'Enter your pincode';

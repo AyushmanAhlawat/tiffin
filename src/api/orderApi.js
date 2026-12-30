@@ -1,21 +1,17 @@
 import { findProduct } from '../data/products';
 import { findRestaurant } from '../data/restaurants';
-import { getBill } from '../utils/bill';
+import { getBill, isOfferActive } from '../utils/bill';
 import { friendlyError } from '../utils/errors';
 import { CASH_ON_DELIVERY, ORDER_PLACED } from '../utils/order';
 import { cleanAddress, isValidAddress, isValidQuantity, isValidUserId } from '../utils/validation';
+import { wait } from './wait';
 
-const WAIT_MS = 1000;
 const REQUEST_ID_PATTERN = /^[a-z0-9]{8,40}$/;
 const ORDER_ID_LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const ORDER_ID_LENGTH = 6;
 const SOMETHING_WRONG = 'Something went wrong. Please try again.';
 
 const placedOrders = {};
-
-function wait() {
-  return new Promise((resolve) => setTimeout(resolve, WAIT_MS));
-}
 
 function createOrderId() {
   let code = '';
@@ -78,7 +74,7 @@ export async function submitOrder({ requestId, userId, items, address, paymentMe
   }
 
   const itemTotal = lines.reduce((sum, line) => sum + line.product.price * line.quantity, 0);
-  const bill = getBill(itemTotal, new Date());
+  const bill = getBill(itemTotal, isOfferActive(new Date()));
   if (bill.toPay !== amount) {
     throw friendlyError('The total has changed. Please check it again.', null, 'totalChanged');
   }

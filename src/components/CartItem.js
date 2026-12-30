@@ -4,7 +4,7 @@ import DishImage from './DishImage';
 import QuantityStepper from './QuantityStepper';
 import VegMark from './VegMark';
 import { addItem, removeItem } from '../store/cartSlice';
-import { colors, fonts, fontSize, radius, shadow, spacing } from '../theme';
+import { cardStyle, colors, fonts, fontSize, spacing } from '../theme';
 import { formatPrice } from '../utils/format';
 
 export default function CartItem({ product, quantity, lineTotal }) {
@@ -34,14 +34,7 @@ export default function CartItem({ product, quantity, lineTotal }) {
 }
 
 const styles = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    gap: spacing.medium,
-    padding: spacing.medium,
-    borderRadius: radius.large,
-    backgroundColor: colors.card,
-    ...shadow,
-  },
+  row: { ...cardStyle, flexDirection: 'row', gap: spacing.medium },
   details: { flex: 1, gap: spacing.small },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.small },
   name: { flex: 1, fontSize: fontSize.medium, fontFamily: fonts.semiBold, color: colors.text },

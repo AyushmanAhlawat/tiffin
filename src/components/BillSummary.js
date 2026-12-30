@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { colors, fonts, fontSize, radius, shadow, spacing } from '../theme';
+import { cardStyle, colors, fonts, fontSize, spacing } from '../theme';
 import { FREE_DELIVERY_FROM, GST_PERCENT, isOfferActive, OFFER } from '../utils/bill';
 import { formatPrice } from '../utils/format';
 
@@ -47,13 +47,7 @@ export default function BillSummary({ bill, isSavedOrder = false }) {
 }
 
 const styles = StyleSheet.create({
-  card: {
-    gap: spacing.small,
-    padding: spacing.medium,
-    borderRadius: radius.large,
-    backgroundColor: colors.card,
-    ...shadow,
-  },
+  card: { ...cardStyle, gap: spacing.small },
   heading: { fontSize: fontSize.large, fontFamily: fonts.semiBold, color: colors.text },
   row: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.medium },
   label: { flex: 1, fontSize: fontSize.body, fontFamily: fonts.regular, color: colors.textLight },

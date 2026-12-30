@@ -23,6 +23,7 @@ export default function TabNavigator() {
         tabBarInactiveTintColor: colors.textLight,
         tabBarStyle: [styles.bar, { height: sizes.tabBar + insets.bottom }],
         tabBarLabelStyle: styles.label,
+        tabBarAllowFontScaling: false,
         sceneStyle: styles.scene,
       }}
     >

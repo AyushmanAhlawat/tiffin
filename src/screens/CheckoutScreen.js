@@ -15,7 +15,7 @@ import ScreenHeader from '../components/ScreenHeader';
 import TextLink from '../components/TextLink';
 import { selectBill, selectCartLines, selectCartRestaurant } from '../store/cartSelectors';
 import { clearOrderError, placeOrder } from '../store/ordersSlice';
-import { colors, fonts, fontSize, radius, shadow, sizes, spacing } from '../theme';
+import { cardStyle, colors, fonts, fontSize, radius, sizes, spacing } from '../theme';
 import { formatPrice } from '../utils/format';
 import { createRequestId } from '../utils/order';
 
@@ -138,13 +138,7 @@ export default function CheckoutScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { gap: spacing.medium, paddingHorizontal: spacing.medium, paddingBottom: spacing.large },
-  card: {
-    gap: spacing.small,
-    padding: spacing.medium,
-    borderRadius: radius.large,
-    backgroundColor: colors.card,
-    ...shadow,
-  },
+  card: { ...cardStyle, gap: spacing.small },
   cardHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.small },
   cardTitle: { flexShrink: 1, fontSize: fontSize.large, fontFamily: fonts.semiBold, color: colors.text },
   addAddress: {

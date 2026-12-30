@@ -27,7 +27,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.tiny,
-    height: sizes.button,
+    minHeight: sizes.button,
     paddingHorizontal: spacing.small + spacing.tiny,
     borderRadius: radius.round,
     backgroundColor: colors.card,

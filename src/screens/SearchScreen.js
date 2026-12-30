@@ -37,21 +37,21 @@ export default function SearchScreen() {
   const searchText = search.trim().toLowerCase();
   const chipOptions = [{ id: ALL, name: 'All' }, ...getMenuFoods(vegOnly)];
 
-  const dishes = products.filter(
+  const matchingDishes = products.filter(
     (product) =>
       (!vegOnly || product.isVeg) &&
       (!food || product.foodId === food.id) &&
       matchesText([product.name, product.description, product.category], searchText),
   );
-  const places = food
+  const matchingRestaurants = food
     ? []
     : restaurants.filter(
         (restaurant) =>
           (!vegOnly || restaurant.isPureVeg) && matchesText([restaurant.name, ...restaurant.cuisines], searchText),
       );
   const sections = [
-    { title: 'Restaurants', data: places },
-    { title: 'Dishes', data: dishes },
+    { title: 'Restaurants', data: matchingRestaurants },
+    { title: 'Dishes', data: matchingDishes },
   ].filter((section) => section.data.length > 0);
 
   function selectFood(foodId) {
@@ -130,5 +130,5 @@ const styles = StyleSheet.create({
   popularList: { flexGrow: 0 },
   popularRow: { alignItems: 'flex-start', gap: spacing.medium, paddingHorizontal: spacing.medium, paddingVertical: spacing.small },
   list: { flexGrow: 1, gap: spacing.medium, padding: spacing.medium },
-  sectionTitle: { paddingTop: spacing.small, fontSize: fontSize.large, fontFamily: fonts.bold, color: colors.text },
+  sectionTitle: { paddingTop: spacing.small, fontSize: fontSize.heading, fontFamily: fonts.bold, color: colors.text },
 });

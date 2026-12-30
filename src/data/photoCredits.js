@@ -1,5 +1,5 @@
-const REFERENCE_SOURCE = 'Project reference images';
-const NOT_NAMED = 'Not named in the project reference';
+const REFERENCE_SOURCE = 'Project reference images, created with ChatGPT (OpenAI)';
+const MADE_WITH_CHATGPT = 'No photographer. Created with ChatGPT (OpenAI)';
 const NO_LICENCE = 'No licence link was given with the project reference';
 const FREE_PHOTO_CHANGES = 'Cropped to a square and resized to 600 × 600. Nothing else was changed.';
 
@@ -8,7 +8,7 @@ const photoCredits = [
     file: 'hero-login.jpg',
     image: require('../../assets/food/hero-login.jpg'),
     title: 'Login hero',
-    author: NOT_NAMED,
+    author: MADE_WITH_CHATGPT,
     source: REFERENCE_SOURCE,
     sourceUrl: null,
     licence: NO_LICENCE,
@@ -20,7 +20,7 @@ const photoCredits = [
     file: 'hero-home.jpg',
     image: require('../../assets/food/hero-home.jpg'),
     title: 'Home hero',
-    author: NOT_NAMED,
+    author: MADE_WITH_CHATGPT,
     source: REFERENCE_SOURCE,
     sourceUrl: null,
     licence: NO_LICENCE,
@@ -32,7 +32,7 @@ const photoCredits = [
     file: 'iced-coffee.jpg',
     image: require('../../assets/food/iced-coffee.jpg'),
     title: 'Vietnamese Iced Coffee',
-    author: NOT_NAMED,
+    author: MADE_WITH_CHATGPT,
     source: REFERENCE_SOURCE,
     sourceUrl: null,
     licence: NO_LICENCE,
@@ -43,7 +43,7 @@ const photoCredits = [
     file: 'matcha-latte.jpg',
     image: require('../../assets/food/matcha-latte.jpg'),
     title: 'Matcha Latte',
-    author: NOT_NAMED,
+    author: MADE_WITH_CHATGPT,
     source: REFERENCE_SOURCE,
     sourceUrl: null,
     licence: NO_LICENCE,

@@ -4,7 +4,7 @@ Tiffin is a practice app. These are the sources of every photo in this folder.
 
 ## Project reference images
 
-Source: Project reference images.
+These four images were created with ChatGPT (OpenAI) for the project reference images. They have no photographer and no outside licence.
 
 | File | Used for | Changes |
 |---|---|---|
@@ -42,3 +42,11 @@ The cropped versions of the CC BY-SA photos are shared under the same licence as
 ## Dishes without a photo
 
 All other dishes and restaurants keep the sage tile, because no clearly matching free photo was chosen.
+
+## Leaf drawings
+
+`assets/leaf-left.png` and `assets/leaf-right.png` were cut from the project reference image `login.png`, which was created with ChatGPT (OpenAI). The cream background was made clear.
+
+## Fonts
+
+Poppins and Caveat (used only for the Login title) are under the SIL Open Font License. See `assets/fonts/Poppins-OFL.txt` and `assets/fonts/Caveat-OFL.txt`.

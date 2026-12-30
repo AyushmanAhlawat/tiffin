@@ -38,6 +38,4 @@ function selectIsOfferActive() {
   return isOfferActive(new Date());
 }
 
-export const selectBill = createSelector([selectItemTotal, selectIsOfferActive], (itemTotal) =>
-  getBill(itemTotal, new Date()),
-);
+export const selectBill = createSelector([selectItemTotal, selectIsOfferActive], getBill);

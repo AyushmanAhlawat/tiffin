@@ -11,7 +11,7 @@ function isNotBusy(_, { getState }) {
   return status !== 'saving' && status !== 'sending' && status !== 'verifying';
 }
 
-async function keepUser(user, dispatch) {
+async function saveUpdatedUser(user, dispatch) {
   await writeSavedUser(user);
   dispatch(updateUser(user));
 }
@@ -21,7 +21,7 @@ export const saveProfile = createAsyncThunk(
   async ({ name, email }, { dispatch, getState, rejectWithValue }) => {
     try {
       const user = await updateProfile({ id: getState().auth.user.id, name, email });
-      await keepUser(user, dispatch);
+      await saveUpdatedUser(user, dispatch);
     } catch (error) {
       return rejectWithValue(toFriendlyError(error));
     }
@@ -46,7 +46,7 @@ export const verifyPhoneOtp = createAsyncThunk(
   async (otp, { dispatch, getState, rejectWithValue }) => {
     try {
       const user = await checkPhoneChangeOtp({ phone: getState().profile.pending.phone, otp });
-      await keepUser(user, dispatch);
+      await saveUpdatedUser(user, dispatch);
     } catch (error) {
       return rejectWithValue(toFriendlyError(error));
     }

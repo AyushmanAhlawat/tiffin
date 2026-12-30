@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, fonts, fontSize, radius, shadow, sizes, spacing } from '../theme';
+import { cardStyle, colors, fonts, fontSize, sizes, spacing } from '../theme';
 import { formatDateTime, formatPrice } from '../utils/format';
 import { getItemsSummary } from '../utils/order';
 
@@ -36,13 +36,7 @@ export default function OrderCard({ order }) {
 }
 
 const styles = StyleSheet.create({
-  card: {
-    gap: spacing.small,
-    padding: spacing.medium,
-    borderRadius: radius.large,
-    backgroundColor: colors.card,
-    ...shadow,
-  },
+  card: { ...cardStyle, gap: spacing.small },
   pressed: { opacity: 0.85 },
   topRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.medium },
   titleBox: { flex: 1, gap: spacing.tiny },
