@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { colors, fontSize, radius, spacing } from '../theme';
-import { FREE_DELIVERY_FROM, GST_PERCENT } from '../utils/bill';
+import { colors, fonts, fontSize, radius, shadow, spacing } from '../theme';
+import { FREE_DELIVERY_FROM, GST_PERCENT, OFFER } from '../utils/bill';
 import { formatPrice } from '../utils/format';
 
 export default function BillSummary({ bill }) {
@@ -13,9 +13,15 @@ export default function BillSummary({ bill }) {
         <Text style={styles.label}>Item total</Text>
         <Text style={styles.value}>{formatPrice(bill.itemTotal)}</Text>
       </View>
+      {bill.discount > 0 && (
+        <View style={styles.row}>
+          <Text style={styles.label}>Offer discount ({OFFER.percent}% off)</Text>
+          <Text style={styles.saving}>−{formatPrice(bill.discount)}</Text>
+        </View>
+      )}
       <View style={styles.row}>
         <Text style={styles.label}>Delivery fee</Text>
-        <Text style={[styles.value, bill.deliveryFee === 0 && styles.free]}>
+        <Text style={[styles.value, bill.deliveryFee === 0 && styles.saving]}>
           {bill.deliveryFee === 0 ? 'FREE' : formatPrice(bill.deliveryFee)}
         </Text>
       </View>
@@ -39,15 +45,16 @@ const styles = StyleSheet.create({
     gap: spacing.small,
     padding: spacing.medium,
     borderRadius: radius.large,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.card,
+    ...shadow,
   },
-  heading: { fontSize: fontSize.large, fontWeight: '700', color: colors.text },
+  heading: { fontSize: fontSize.large, fontFamily: fonts.semiBold, color: colors.text },
   row: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.medium },
-  label: { flex: 1, fontSize: fontSize.body, color: colors.textLight },
-  value: { fontSize: fontSize.body, color: colors.text },
-  free: { fontWeight: '700', color: colors.primary },
-  hint: { fontSize: fontSize.small, color: colors.primary },
-  totalRow: { paddingTop: spacing.small, borderTopWidth: 1, borderTopColor: colors.border },
-  totalLabel: { flex: 1, fontSize: fontSize.medium, fontWeight: '700', color: colors.text },
-  totalValue: { fontSize: fontSize.medium, fontWeight: '700', color: colors.text },
+  label: { flex: 1, fontSize: fontSize.body, fontFamily: fonts.regular, color: colors.textLight },
+  value: { fontSize: fontSize.body, fontFamily: fonts.medium, color: colors.text },
+  saving: { fontSize: fontSize.body, fontFamily: fonts.semiBold, color: colors.primary },
+  hint: { fontSize: fontSize.small, fontFamily: fonts.medium, color: colors.primary },
+  totalRow: { paddingTop: spacing.small, borderTopWidth: 1.5, borderTopColor: colors.border },
+  totalLabel: { flex: 1, fontSize: fontSize.medium, fontFamily: fonts.semiBold, color: colors.text },
+  totalValue: { fontSize: fontSize.medium, fontFamily: fonts.bold, color: colors.text },
 });

@@ -8,12 +8,17 @@ Tiffin is a practice food-ordering app for Android, built with React Native, Exp
 - Register with full name, email and mobile number. The account is created only after the OTP is correct
 - Clear field errors, a 30-second resend timer, OTP expiry after 5 minutes and a limit of 5 wrong tries
 - Login is remembered after the app closes, and logout clears it
-- Home lists 10 restaurants, with search by restaurant name or cuisine and cuisine chips
+- A cafe-style design with the Poppins font, one colour palette and bottom navigation: Home, Search, Orders, Favorites and Profile
+- Home has a hero with the current offer, a search pill, a Veg switch, a "What are you craving?" food menu that slides sideways, and the restaurants near you
+- Search finds dishes and restaurants, with food chips, the Veg switch and Popular Right Now
 - Each restaurant has its own page with 10 dishes, grouped by category
-- ADD turns into a − 1 + control (at most 10 of each dish), and a cart bar shows the item count and total
+- The add button turns into a − 1 + control (at most 10 of each dish), and a cart bar shows the item count and total
+- Favorites: tap the heart on any dish. Favorites are kept after reopening the app and removed on logout
+- Profile shows your initials, name, mobile number and email, with Log out
+- Terms of Service and Privacy Policy pages explain that this is a practice app and what it stores
 - The cart holds dishes from one restaurant at a time. Adding a dish from another restaurant asks whether to replace the cart
-- Cart with the restaurant name, line totals and a bill: item total, delivery fee, GST and amount to pay
-- The cart is saved on the phone and restored when the app opens
+- Cart with the restaurant name, line totals and a bill: item total, offer discount, delivery fee, GST and amount to pay
+- The cart and favorites are saved on the phone and restored when the app opens
 
 ## Run it
 
@@ -33,30 +38,46 @@ Tiffin is a practice food-ordering app for Android, built with React Native, Exp
 
 ```
 src/
-  app/          routes only (Expo Router); each file returns a screen
-  components/   reusable parts such as RestaurantCard, ProductCard and QuantityStepper
-  screens/      full pages: Login, Register, OTP, Home, Restaurant, Cart, Loading
-  store/        Redux slices, selectors, the store and saved-data helpers
+  app/          routes only (Expo Router); (tabs) holds the five bottom-navigation pages
+  components/   reusable parts such as RestaurantCard, ProductCard, FoodMenu and QuantityStepper
+  screens/      full pages: Login, Register, OTP, Home, Search, Orders, Favorites, Profile,
+                Restaurant, Cart, Terms, Privacy, Loading
+  store/        Redux slices (auth, cart, favorites, filters), selectors, the store and saved-data helpers
   api/          the pretend server (authApi.js)
-  data/         the restaurants and their dishes
-  utils/        small pure functions: validation, bill, cart rules, price format
-  theme.js      all colours, spacing and text sizes
+  data/         the restaurants, their dishes and the 16 foods of the food menu
+  utils/        small pure functions: validation, bill and offer, cart rules, food menu, price format
+  theme.js      all colours, fonts, spacing, sizes, corners and the shadow
+assets/fonts/   Poppins (SIL Open Font License, see OFL.txt)
 ```
 
 ## Business rules
 
-- Delivery costs ₹30 and is free from an item total of ₹299. GST is 5% of the item total, rounded to the nearest rupee. These values live in `src/utils/bill.js`.
+- Delivery costs ₹30 and is free from an item total of ₹299. These values live in `src/utils/bill.js`.
+- New Year offer: 40% off, up to ₹100, on item totals of ₹199 or more, until 15 January 2027. After that day the label, badge and discount disappear by themselves. Free delivery still depends on the item total before the discount. GST is 5% of the item total after the discount, rounded to the nearest rupee. The offer values live next to the bill rules in `src/utils/bill.js`.
+
+| Item total | Discount | Delivery | GST | To pay |
+|---|---|---|---|---|
+| ₹149 | ₹0 | ₹30 | ₹7 | ₹186 |
+| ₹199 | ₹80 | ₹30 | ₹6 | ₹155 |
+| ₹298 | ₹100 | ₹30 | ₹10 | ₹238 |
+| ₹299 | ₹100 | FREE | ₹10 | ₹209 |
+
 - Input rules live in `src/utils/validation.js`. The screens and the pretend server use the same functions.
 - The cart is stored as `{ quantities: { [dishId]: number } }`. Its restaurant is worked out from the first dish, because every dish has a `restaurantId`. The reducer refuses a dish from another restaurant, and Replace empties the cart and adds the new dish in one action. These rules live in `src/utils/cart.js` and `src/store/cartSlice.js`.
 - A saved cart is checked when the app opens: unknown dishes and wrong quantities are dropped, and if it mixes restaurants only the first restaurant's dishes are kept.
+- Favorites are stored as `{ ids }` and saved like the cart. Unknown or repeated ids in saved data are dropped.
+- The Veg switch (`filters.vegOnly`) is shared by Home and Search. It shows only pure veg restaurants, only veg dishes, and only foods that have a veg dish. Logout turns it off.
+- Each dish that belongs to the food menu has a `foodId`, and other dishes have `foodId: null`. Every food has at least one dish.
 
-## Colours
+## Design
 
-All colours live in `src/theme.js` and are named by their job, such as `primary`, `text` and `surface`. To change the look, edit only that file. Text colours have a contrast of at least 4.5 to 1 against the backgrounds they are used on.
+All colours live in `src/theme.js` and are named by their job, such as `background`, `primary`, `accent` and `text`. To change the look, edit only that file. The colour table and the readability rules are in `CLAUDE.md`.
 
-## Dish and restaurant photos
+Icons come from `@expo/vector-icons` (Ionicons). Expo now recommends `@react-native-vector-icons`, but that package needs its own app build and does not run in Expo Go.
 
-Each restaurant in `src/data/restaurants.js` and each dish in `src/data/products.js` shows a coloured tile with an emoji. To use a photo, put the file in `assets/` and change that item's `image` to `require('../../assets/your-photo.jpg')`. No other file needs to change.
+## Photos
+
+There are no food photos yet. Every restaurant, dish and food shows a sage tile with an emoji, the Login hero is plain olive and the Home hero is plain sage. To use a photo, put the file (under about 200 KB) in `assets/food/` and change that item's `image` in `src/data/` to `require('../../assets/food/your-photo.jpg')`. No other file needs to change.
 
 ## What a real product would need
 
@@ -64,5 +85,6 @@ Each restaurant in `src/data/restaurants.js` and each dish in `src/data/products
 - Session tokens from the server instead of a saved user object, with expiry and refresh
 - Accounts stored in a server database, not on the phone. Here they are kept in secure storage on the phone, which only works for a few test accounts
 - Restaurants, dishes, prices and the bill calculated by the server, so the app cannot change them. The one-restaurant cart rule must also be checked by the server
-- Real photos, Google login, addresses, payment, order tracking and order history
+- Real photos, Google login, a real location, addresses, payment, order tracking and order history
+- Offers decided by the server, because the phone's clock can be changed
 - Automated tests, crash reporting and a signed release build

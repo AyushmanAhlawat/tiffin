@@ -10,7 +10,7 @@ import EmptyState from '../components/EmptyState';
 import ScreenHeader from '../components/ScreenHeader';
 import TextLink from '../components/TextLink';
 import { selectBill, selectCartLines, selectCartRestaurant } from '../store/cartSelectors';
-import { colors, fontSize, radius, spacing } from '../theme';
+import { colors, fonts, fontSize, radius, shadow, spacing } from '../theme';
 
 export default function CartScreen() {
   const lines = useSelector(selectCartLines);
@@ -40,7 +40,7 @@ export default function CartScreen() {
               accessibilityLabel={`Open ${restaurant.name}`}
               style={({ pressed }) => [styles.restaurant, pressed && styles.pressed]}
             >
-              <DishImage image={restaurant.image} compact />
+              <DishImage image={restaurant.image} size="small" />
               <View style={styles.restaurantText}>
                 <Text style={styles.restaurantName}>{restaurant.name}</Text>
                 <Text style={styles.restaurantLink}>View menu ›</Text>
@@ -72,7 +72,7 @@ export default function CartScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  list: { flexGrow: 1, paddingHorizontal: spacing.medium, paddingBottom: spacing.large },
+  list: { flexGrow: 1, gap: spacing.medium, paddingHorizontal: spacing.medium, paddingBottom: spacing.large },
   footer: { gap: spacing.medium, paddingTop: spacing.small },
   restaurant: {
     flexDirection: 'row',
@@ -80,10 +80,11 @@ const styles = StyleSheet.create({
     gap: spacing.medium,
     padding: spacing.small,
     borderRadius: radius.large,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.card,
+    ...shadow,
   },
-  pressed: { backgroundColor: colors.primaryLight },
+  pressed: { opacity: 0.85 },
   restaurantText: { flex: 1, gap: spacing.tiny },
-  restaurantName: { fontSize: fontSize.large, fontWeight: '700', color: colors.text },
-  restaurantLink: { fontSize: fontSize.body, fontWeight: '700', color: colors.primary },
+  restaurantName: { fontSize: fontSize.large, fontFamily: fonts.semiBold, color: colors.text },
+  restaurantLink: { fontSize: fontSize.body, fontFamily: fonts.semiBold, color: colors.primary },
 });

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text } from 'react-native';
 import TextLink from './TextLink';
-import { colors, fontSize, sizes } from '../theme';
+import { colors, fonts, fontSize, sizes } from '../theme';
 
 const WAIT_SECONDS = 30;
 
@@ -32,7 +32,8 @@ const styles = StyleSheet.create({
     minHeight: sizes.touch,
     textAlignVertical: 'center',
     fontSize: fontSize.medium,
-    color: colors.textLight,
+    fontFamily: fonts.regular,
+    color: colors.text,
     textAlign: 'center',
   },
 });

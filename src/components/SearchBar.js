@@ -1,21 +1,35 @@
-import { StyleSheet, Text, TextInput, View } from 'react-native';
-import { colors, fontSize, radius, sizes, spacing } from '../theme';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { colors, fonts, fontSize, radius, shadow, sizes, spacing } from '../theme';
 
-export default function SearchBar({ value, onChange }) {
+const PLACEHOLDER = 'Search for pizza, pasta, coffee...';
+
+export default function SearchBar({ value, onChange, onPress }) {
+  const icon = <Ionicons name="search" size={sizes.icon} color={colors.primary} />;
+
+  if (onPress) {
+    return (
+      <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel="Open search" style={styles.box}>
+        {icon}
+        <Text style={styles.placeholder} numberOfLines={1}>
+          {PLACEHOLDER}
+        </Text>
+      </Pressable>
+    );
+  }
+
   return (
     <View style={styles.box}>
-      <Text style={styles.icon} importantForAccessibility="no">
-        🔍
-      </Text>
+      {icon}
       <TextInput
         style={styles.input}
         value={value}
         onChangeText={onChange}
-        placeholder="Search restaurants or cuisines"
+        placeholder={PLACEHOLDER}
         placeholderTextColor={colors.textLight}
         returnKeyType="search"
         autoCorrect={false}
-        accessibilityLabel="Search restaurants or cuisines"
+        accessibilityLabel="Search dishes and restaurants"
       />
     </View>
   );
@@ -23,17 +37,16 @@ export default function SearchBar({ value, onChange }) {
 
 const styles = StyleSheet.create({
   box: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     minHeight: sizes.button,
-    marginHorizontal: spacing.medium,
     paddingHorizontal: spacing.medium,
     gap: spacing.small,
-    borderRadius: radius.medium,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
+    borderRadius: radius.round,
+    backgroundColor: colors.card,
+    ...shadow,
   },
-  icon: { fontSize: fontSize.medium },
-  input: { flex: 1, minHeight: sizes.button, fontSize: fontSize.medium, color: colors.text },
+  placeholder: { flex: 1, fontSize: fontSize.body, fontFamily: fonts.regular, color: colors.textLight },
+  input: { flex: 1, minHeight: sizes.button, fontSize: fontSize.body, fontFamily: fonts.regular, color: colors.text },
 });

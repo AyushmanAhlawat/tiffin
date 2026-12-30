@@ -1,5 +1,3 @@
-import { colors } from '../theme';
-
 const restaurants = [
   {
     id: 'peepal-tree-kitchen',
@@ -9,8 +7,8 @@ const restaurants = [
     deliveryMinutes: 35,
     priceForTwo: 600,
     isPureVeg: false,
-    area: 'Koramangala',
-    image: { emoji: '🍛', color: colors.tile1 },
+    area: 'Sector 18',
+    image: { emoji: '🍛' },
   },
   {
     id: 'malligai-idli-house',
@@ -20,8 +18,8 @@ const restaurants = [
     deliveryMinutes: 25,
     priceForTwo: 300,
     isPureVeg: true,
-    area: 'Malleshwaram',
-    image: { emoji: '🥞', color: colors.tile4 },
+    area: 'Sector 62',
+    image: { emoji: '🥞' },
   },
   {
     id: 'chandni-mithai-ghar',
@@ -31,8 +29,8 @@ const restaurants = [
     deliveryMinutes: 30,
     priceForTwo: 350,
     isPureVeg: true,
-    area: 'Jayanagar',
-    image: { emoji: '🍬', color: colors.tile3 },
+    area: 'Sector 50',
+    image: { emoji: '🍬' },
   },
   {
     id: 'olive-lane-cafe',
@@ -42,8 +40,8 @@ const restaurants = [
     deliveryMinutes: 40,
     priceForTwo: 800,
     isPureVeg: false,
-    area: 'Indiranagar',
-    image: { emoji: '🍕', color: colors.tile2 },
+    area: 'Sector 104',
+    image: { emoji: '🍕' },
   },
   {
     id: 'jade-bowl-kitchen',
@@ -53,8 +51,8 @@ const restaurants = [
     deliveryMinutes: 30,
     priceForTwo: 500,
     isPureVeg: false,
-    area: 'BTM Layout',
-    image: { emoji: '🍜', color: colors.tile6 },
+    area: 'Sector 76',
+    image: { emoji: '🍜' },
   },
   {
     id: 'cactus-moon-taqueria',
@@ -64,8 +62,8 @@ const restaurants = [
     deliveryMinutes: 35,
     priceForTwo: 700,
     isPureVeg: false,
-    area: 'HSR Layout',
-    image: { emoji: '🌮', color: colors.tile1 },
+    area: 'Sector 137',
+    image: { emoji: '🌮' },
   },
   {
     id: 'big-bun-diner',
@@ -75,8 +73,8 @@ const restaurants = [
     deliveryMinutes: 30,
     priceForTwo: 550,
     isPureVeg: false,
-    area: 'Whitefield',
-    image: { emoji: '🍔', color: colors.tile5 },
+    area: 'Sector 44',
+    image: { emoji: '🍔' },
   },
   {
     id: 'hanami-ramen-house',
@@ -86,8 +84,8 @@ const restaurants = [
     deliveryMinutes: 45,
     priceForTwo: 1200,
     isPureVeg: false,
-    area: 'Church Street',
-    image: { emoji: '🍣', color: colors.tile6 },
+    area: 'Sector 128',
+    image: { emoji: '🍣' },
   },
   {
     id: 'zaatar-grill-house',
@@ -97,8 +95,8 @@ const restaurants = [
     deliveryMinutes: 30,
     priceForTwo: 500,
     isPureVeg: false,
-    area: 'Frazer Town',
-    image: { emoji: '🥙', color: colors.tile5 },
+    area: 'Sector 15',
+    image: { emoji: '🥙' },
   },
   {
     id: 'butter-crumb-bakehouse',
@@ -108,8 +106,8 @@ const restaurants = [
     deliveryMinutes: 25,
     priceForTwo: 450,
     isPureVeg: true,
-    area: 'JP Nagar',
-    image: { emoji: '🧁', color: colors.tile3 },
+    area: 'Sector 93',
+    image: { emoji: '🧁' },
   },
 ];
 

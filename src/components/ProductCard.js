@@ -1,3 +1,4 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import DishImage from './DishImage';
@@ -7,12 +8,15 @@ import VegMark from './VegMark';
 import { findRestaurant } from '../data/restaurants';
 import { selectCartRestaurant, selectQuantity } from '../store/cartSelectors';
 import { addItem, removeItem, replaceCart } from '../store/cartSlice';
-import { colors, fontSize, radius, sizes, spacing } from '../theme';
+import { selectIsFavorite } from '../store/favoritesSelectors';
+import { toggleFavorite } from '../store/favoritesSlice';
+import { colors, fonts, fontSize, radius, shadow, sizes, spacing } from '../theme';
 import { formatPrice } from '../utils/format';
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, compact = false, showRestaurant = false }) {
   const dispatch = useDispatch();
   const quantity = useSelector((state) => selectQuantity(state, product.id));
+  const isFavorite = useSelector((state) => selectIsFavorite(state, product.id));
   const cartRestaurant = useSelector(selectCartRestaurant);
 
   function handleAdd() {
@@ -33,28 +37,52 @@ export default function ProductCard({ product }) {
   }
 
   return (
-    <View style={styles.card}>
-      <DishImage image={product.image} />
+    <View style={[styles.card, compact && styles.compactCard]}>
+      <View>
+        <DishImage image={product.image} size={compact ? 'medium' : 'large'} />
+        <Pressable
+          onPress={() => dispatch(toggleFavorite(product.id))}
+          accessibilityRole="button"
+          accessibilityLabel={isFavorite ? `Remove ${product.name} from favorites` : `Save ${product.name} to favorites`}
+          accessibilityState={{ selected: isFavorite }}
+          hitSlop={spacing.small}
+          style={styles.heart}
+        >
+          <Ionicons
+            name={isFavorite ? 'heart' : 'heart-outline'}
+            size={sizes.smallIcon + 2}
+            color={isFavorite ? colors.primary : colors.textLight}
+          />
+        </Pressable>
+      </View>
       <View style={styles.titleRow}>
         <VegMark isVeg={product.isVeg} />
-        <Text style={styles.name}>{product.name}</Text>
+        <Text style={[styles.name, compact && styles.compactName]} numberOfLines={compact ? 2 : undefined}>
+          {product.name}
+        </Text>
       </View>
-      <Text style={styles.description} numberOfLines={2}>
+      {showRestaurant && (
+        <Text style={styles.restaurant} numberOfLines={1}>
+          {findRestaurant(product.restaurantId).name}
+        </Text>
+      )}
+      <Text style={styles.description} numberOfLines={compact ? 1 : 2}>
         {product.description}
       </Text>
-      <View style={styles.footer}>
-        <View style={styles.priceColumn}>
+      <View style={[styles.footer, compact && quantity > 0 && styles.footerStacked]}>
+        <View style={styles.priceRow}>
           <Text style={styles.price}>{formatPrice(product.price)}</Text>
-          <RatingBadge rating={product.rating} />
+          {!compact && <RatingBadge rating={product.rating} />}
         </View>
         {quantity === 0 ? (
           <Pressable
             onPress={handleAdd}
             accessibilityRole="button"
             accessibilityLabel={`Add ${product.name} to cart`}
+            hitSlop={spacing.tiny}
             style={({ pressed }) => [styles.addButton, pressed && styles.addPressed]}
           >
-            <Text style={styles.addText}>ADD</Text>
+            <Ionicons name="add" size={sizes.icon} color={colors.onPrimary} />
           </Pressable>
         ) : (
           <QuantityStepper
@@ -75,32 +103,48 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.medium,
     gap: spacing.small,
     borderRadius: radius.large,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.background,
+    backgroundColor: colors.card,
+    ...shadow,
   },
-  titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.small, paddingHorizontal: spacing.small },
-  name: { flex: 1, fontSize: fontSize.large, fontWeight: '700', color: colors.text },
-  description: { fontSize: fontSize.body, color: colors.textLight, paddingHorizontal: spacing.small },
+  compactCard: { width: sizes.popularCard, paddingBottom: spacing.small },
+  heart: {
+    position: 'absolute',
+    top: spacing.small,
+    right: spacing.small,
+    width: sizes.addButton - spacing.tiny,
+    height: sizes.addButton - spacing.tiny,
+    borderRadius: radius.round,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.card,
+  },
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.small, paddingHorizontal: spacing.tiny },
+  name: { flex: 1, fontSize: fontSize.large, fontFamily: fonts.semiBold, color: colors.text },
+  compactName: { fontSize: fontSize.body },
+  restaurant: { fontSize: fontSize.small, fontFamily: fonts.semiBold, color: colors.primary, paddingHorizontal: spacing.tiny },
+  description: {
+    fontSize: fontSize.small,
+    fontFamily: fonts.regular,
+    color: colors.textLight,
+    paddingHorizontal: spacing.tiny,
+  },
   footer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: spacing.small,
-    paddingHorizontal: spacing.small,
+    paddingHorizontal: spacing.tiny,
   },
-  priceColumn: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.small },
-  price: { fontSize: fontSize.large, fontWeight: '700', color: colors.text },
+  footerStacked: { flexDirection: 'column', alignItems: 'flex-start' },
+  priceRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.small },
+  price: { fontSize: fontSize.price, fontFamily: fonts.bold, color: colors.accent },
   addButton: {
-    width: sizes.stepperWidth,
-    minHeight: sizes.touch,
+    width: sizes.addButton,
+    height: sizes.addButton,
+    borderRadius: radius.round,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1.5,
-    borderColor: colors.primary,
-    borderRadius: radius.medium,
-    backgroundColor: colors.primaryLight,
+    backgroundColor: colors.primary,
   },
-  addPressed: { backgroundColor: colors.background },
-  addText: { fontSize: fontSize.medium, fontWeight: '800', color: colors.primary },
+  addPressed: { opacity: 0.7 },
 });

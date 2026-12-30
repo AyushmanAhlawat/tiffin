@@ -46,8 +46,10 @@ Allowed:
 | Saved login | `expo-secure-store` |
 | Saved cart | `@react-native-async-storage/async-storage` |
 | Images, lists, animation | Built-in React Native `Image`, `FlatList`, `Animated` |
+| Font | Poppins files in `assets/fonts`, loaded with `expo-font` |
+| Icons | `@expo/vector-icons` (Ionicons), because it works in Expo Go |
 
-- No UI kits, styling libraries, form libraries, icon packs, animation libraries, date libraries or `redux-persist`.
+- No UI kits, styling libraries, form libraries, other icon packs, animation libraries, date libraries or `redux-persist`.
 - Do not add any other library without asking. Tell me why the built-in option is not enough.
 - Install at the version this Expo SDK expects.
 
@@ -99,6 +101,26 @@ src/
 - Every screen handles its loading, empty and error states where they can happen.
 - Give buttons and inputs accessibility labels.
 - Motion is small and quick.
+
+## Colours
+
+All colours live in `src/theme.js` and are named by their job. No other file may contain a colour. Only food photos and the Google logo keep their own colours. Aim for about 65% cream and light, 25% olive and 10% tomato.
+
+| Colour | Hex | Name in `theme.js` | Job |
+|---|---|---|---|
+| Cream | #F5F0E8 | `background` | Every page background |
+| Olive | #526747 | `primary` | Main buttons, active navigation, icons |
+| Tomato | #D95D39 | `accent` | Prices, offers, badges |
+| Charcoal | #292820 | `text` | Headings and main text |
+| White | #FFFFFF | `card`, `onPrimary` | Cards, inputs, button text |
+| Sage | #E8E9DC | `subtle`, `border` | Subtle sections, input borders |
+| Muted grey | #77776C | `textLight` | Secondary text, inactive icons |
+
+Readability:
+- Tomato text is always bold and at least 19 in size.
+- Small muted grey text is used only on white. On cream or sage, small text is charcoal.
+- Errors use charcoal text with a tomato icon and border.
+- Veg is an olive mark with a dot. Non-veg is a tomato mark with a triangle, so colour is not the only sign.
 
 ## Before you say a step is done
 

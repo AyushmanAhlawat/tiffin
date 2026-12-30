@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import PrimaryButton from './PrimaryButton';
-import { colors, fontSize, spacing } from '../theme';
+import { colors, fonts, fontSize, spacing } from '../theme';
 
 export default function EmptyState({ emoji, title, message, buttonTitle, onPress }) {
   return (
@@ -18,6 +18,12 @@ export default function EmptyState({ emoji, title, message, buttonTitle, onPress
 const styles = StyleSheet.create({
   box: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.small, padding: spacing.large },
   emoji: { fontSize: fontSize.emojiLarge },
-  title: { fontSize: fontSize.heading, fontWeight: '700', color: colors.text, textAlign: 'center' },
-  message: { fontSize: fontSize.body, color: colors.textLight, textAlign: 'center', marginBottom: spacing.small },
+  title: { fontSize: fontSize.heading, fontFamily: fonts.bold, color: colors.text, textAlign: 'center' },
+  message: {
+    fontSize: fontSize.body,
+    fontFamily: fonts.regular,
+    color: colors.text,
+    textAlign: 'center',
+    marginBottom: spacing.small,
+  },
 });

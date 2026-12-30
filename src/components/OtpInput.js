@@ -1,5 +1,5 @@
 import { StyleSheet, Text, TextInput, View } from 'react-native';
-import { colors, fontSize, radius, sizes, spacing } from '../theme';
+import { colors, fonts, fontSize, radius, sizes, spacing } from '../theme';
 
 const BOXES = [0, 1, 2, 3, 4, 5];
 
@@ -43,14 +43,15 @@ const styles = StyleSheet.create({
   box: {
     flex: 1,
     minHeight: sizes.otpBox,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: colors.border,
     borderRadius: radius.medium,
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: colors.card,
   },
   boxActive: { borderColor: colors.primary, borderWidth: 2 },
-  boxError: { borderColor: colors.error },
-  digit: { fontSize: fontSize.otpDigit, fontWeight: '700', color: colors.text },
+  boxError: { borderColor: colors.accent },
+  digit: { fontSize: fontSize.otpDigit, fontFamily: fonts.semiBold, color: colors.text },
   hiddenInput: { ...StyleSheet.absoluteFill, opacity: 0 },
 });

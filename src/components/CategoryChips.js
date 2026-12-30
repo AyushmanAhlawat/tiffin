@@ -1,7 +1,7 @@
 import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
-import { colors, fontSize, radius, sizes, spacing } from '../theme';
+import { colors, fonts, fontSize, radius, sizes, spacing } from '../theme';
 
-export default function CategoryChips({ categories, selected, onSelect }) {
+export default function CategoryChips({ options, selectedId, onSelect }) {
   return (
     <ScrollView
       horizontal
@@ -9,19 +9,19 @@ export default function CategoryChips({ categories, selected, onSelect }) {
       contentContainerStyle={styles.row}
       style={styles.scroll}
     >
-      {categories.map((category) => {
-        const isSelected = category === selected;
+      {options.map((option) => {
+        const isSelected = option.id === selectedId;
 
         return (
           <Pressable
-            key={category}
-            onPress={() => onSelect(category)}
+            key={option.id}
+            onPress={() => onSelect(option.id)}
             accessibilityRole="button"
-            accessibilityLabel={`Show ${category}`}
+            accessibilityLabel={`Show ${option.name}`}
             accessibilityState={{ selected: isSelected }}
             style={[styles.chip, isSelected && styles.chipSelected]}
           >
-            <Text style={[styles.label, isSelected && styles.labelSelected]}>{category}</Text>
+            <Text style={[styles.label, isSelected && styles.labelSelected]}>{option.name}</Text>
           </Pressable>
         );
       })}
@@ -35,13 +35,13 @@ const styles = StyleSheet.create({
   chip: {
     minHeight: sizes.touch,
     justifyContent: 'center',
-    paddingHorizontal: spacing.medium,
-    borderWidth: 1,
+    paddingHorizontal: spacing.large,
+    borderWidth: 1.5,
     borderColor: colors.border,
     borderRadius: radius.round,
-    backgroundColor: colors.background,
+    backgroundColor: colors.card,
   },
-  chipSelected: { borderColor: colors.primary, backgroundColor: colors.primaryLight },
-  label: { fontSize: fontSize.body, fontWeight: '600', color: colors.text },
-  labelSelected: { color: colors.primary },
+  chipSelected: { borderColor: colors.primary, backgroundColor: colors.primary },
+  label: { fontSize: fontSize.body, fontFamily: fonts.medium, color: colors.text },
+  labelSelected: { color: colors.onPrimary },
 });

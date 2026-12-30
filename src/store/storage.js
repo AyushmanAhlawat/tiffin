@@ -6,6 +6,7 @@ import { getEmailError, getNameError, isValidPhone, isValidQuantity } from '../u
 
 const USER_KEY = 'tiffin.user';
 const CART_KEY = 'tiffin.cart';
+const FAVORITES_KEY = 'tiffin.favorites';
 
 function isValidUser(user) {
   return (
@@ -29,6 +30,23 @@ function cleanSavedCart(saved) {
     }
   });
   return quantities;
+}
+
+function cleanSavedFavorites(saved) {
+  if (!Array.isArray(saved)) return [];
+  return [...new Set(saved)].filter((productId) => findProduct(productId));
+}
+
+async function writeSavedValue(key, value, isEmpty) {
+  try {
+    if (isEmpty) {
+      await AsyncStorage.removeItem(key);
+    } else {
+      await AsyncStorage.setItem(key, JSON.stringify(value));
+    }
+  } catch {
+    return;
+  }
 }
 
 export async function readSavedUser() {
@@ -56,14 +74,18 @@ export async function readSavedCart() {
   }
 }
 
-export async function writeSavedCart(quantities) {
+export function writeSavedCart(quantities) {
+  return writeSavedValue(CART_KEY, quantities, Object.keys(quantities).length === 0);
+}
+
+export async function readSavedFavorites() {
   try {
-    if (Object.keys(quantities).length === 0) {
-      await AsyncStorage.removeItem(CART_KEY);
-    } else {
-      await AsyncStorage.setItem(CART_KEY, JSON.stringify(quantities));
-    }
+    return cleanSavedFavorites(JSON.parse(await AsyncStorage.getItem(FAVORITES_KEY)));
   } catch {
-    return;
+    return [];
   }
+}
+
+export function writeSavedFavorites(ids) {
+  return writeSavedValue(FAVORITES_KEY, ids, ids.length === 0);
 }

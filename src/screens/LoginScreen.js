@@ -1,3 +1,4 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
@@ -10,7 +11,7 @@ import PhoneInput from '../components/PhoneInput';
 import PrimaryButton from '../components/PrimaryButton';
 import TextLink from '../components/TextLink';
 import { clearError, sendOtp } from '../store/authSlice';
-import { colors, fontSize, radius, sizes, spacing } from '../theme';
+import { colors, fonts, fontSize, radius, sizes, spacing } from '../theme';
 import { getPhoneError, isValidPhone } from '../utils/validation';
 
 export default function LoginScreen() {
@@ -48,18 +49,19 @@ export default function LoginScreen() {
         contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + spacing.large }]}
         keyboardShouldPersistTaps="handled"
       >
-        <View style={[styles.banner, { paddingTop: insets.top + spacing.large }]}>
-          <Text style={styles.foodRow} allowFontScaling={false} importantForAccessibility="no">
-            🍛  🥘  🫓  🍮
-          </Text>
+        <View style={[styles.hero, { paddingTop: insets.top + spacing.large }]}>
           <Logo />
-          <Text style={styles.brand}>Tiffin</Text>
-          <Text style={styles.tagline}>Home-style meals, delivered hot</Text>
+          <Text style={styles.heroTitle}>Cravings Made Easy</Text>
+          <Text style={styles.heroText}>Fresh ingredients, great taste, delivered to your door.</Text>
         </View>
 
         <View style={styles.form}>
+          <Ionicons name="leaf" size={sizes.icon + spacing.small} color={colors.primary} style={styles.leaf} />
           <Text style={styles.heading} accessibilityRole="header">
-            Log in or sign up
+            Good Food.{'\n'}Better Mood.
+          </Text>
+          <Text style={styles.intro}>
+            Enter your mobile number to get started and explore delicious food near you.
           </Text>
           <PhoneInput
             value={phone}
@@ -72,15 +74,23 @@ export default function LoginScreen() {
           {error?.code === 'noAccount' && <TextLink title="Create an account" onPress={openRegister} />}
           <PrimaryButton
             title="Continue"
+            icon="arrow-forward"
             onPress={handleContinue}
             disabled={!isValidPhone(phone)}
             loading={status === 'sending'}
           />
           <ErrorText message={error && !error.field ? error.message : ''} centered />
 
-          <View style={styles.switchRow}>
-            <Text style={styles.switchText}>New to Tiffin?</Text>
+          <View style={styles.row}>
+            <Text style={styles.smallText}>New to Tiffin?</Text>
             <TextLink title="Register" onPress={openRegister} />
+          </View>
+
+          <Text style={styles.smallText}>By continuing, you agree to our</Text>
+          <View style={styles.row}>
+            <TextLink title="Terms of Service" onPress={() => router.push('/terms')} />
+            <Text style={styles.smallText}>and</Text>
+            <TextLink title="Privacy Policy" onPress={() => router.push('/privacy')} />
           </View>
         </View>
       </ScrollView>
@@ -91,22 +101,34 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { flexGrow: 1 },
-  banner: {
-    minHeight: sizes.banner,
-    alignItems: 'center',
-    justifyContent: 'center',
+  hero: {
+    minHeight: sizes.loginHero,
+    justifyContent: 'flex-end',
     gap: spacing.small,
     paddingHorizontal: spacing.large,
-    paddingBottom: spacing.large,
+    paddingBottom: spacing.extraLarge + spacing.medium,
     backgroundColor: colors.primary,
-    borderBottomLeftRadius: radius.banner,
-    borderBottomRightRadius: radius.banner,
+    borderBottomLeftRadius: radius.hero,
+    borderBottomRightRadius: radius.hero,
   },
-  foodRow: { fontSize: fontSize.emojiSmall, marginBottom: spacing.small },
-  brand: { fontSize: fontSize.title, fontWeight: '800', color: colors.onPrimary },
-  tagline: { fontSize: fontSize.medium, color: colors.onPrimary, textAlign: 'center' },
+  heroTitle: {
+    marginTop: spacing.large,
+    fontSize: fontSize.title,
+    lineHeight: fontSize.title + spacing.small,
+    fontFamily: fonts.bold,
+    color: colors.onPrimary,
+  },
+  heroText: { fontSize: fontSize.medium, fontFamily: fonts.regular, color: colors.onPrimary },
   form: { padding: spacing.large, gap: spacing.medium },
-  heading: { fontSize: fontSize.heading, fontWeight: '700', color: colors.text, textAlign: 'center' },
-  switchRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center' },
-  switchText: { fontSize: fontSize.medium, color: colors.textLight },
+  leaf: { alignSelf: 'center' },
+  heading: {
+    fontSize: fontSize.title,
+    lineHeight: fontSize.title + spacing.small,
+    fontFamily: fonts.bold,
+    color: colors.text,
+    textAlign: 'center',
+  },
+  intro: { fontSize: fontSize.body, fontFamily: fonts.regular, color: colors.text, textAlign: 'center' },
+  row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center' },
+  smallText: { fontSize: fontSize.body, fontFamily: fonts.regular, color: colors.text, textAlign: 'center' },
 });

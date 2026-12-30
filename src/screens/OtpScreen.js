@@ -11,7 +11,7 @@ import ResendTimer from '../components/ResendTimer';
 import ScreenHeader from '../components/ScreenHeader';
 import TextLink from '../components/TextLink';
 import { clearError, sendOtp, verifyOtp } from '../store/authSlice';
-import { colors, fontSize, spacing } from '../theme';
+import { colors, fonts, fontSize, spacing } from '../theme';
 import { isValidOtp } from '../utils/validation';
 
 export default function OtpScreen() {
@@ -75,6 +75,6 @@ export default function OtpScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { padding: spacing.large, paddingTop: spacing.small, gap: spacing.medium },
-  message: { fontSize: fontSize.medium, color: colors.textLight },
-  phone: { fontSize: fontSize.large, fontWeight: '700', color: colors.text },
+  message: { fontSize: fontSize.medium, fontFamily: fonts.regular, color: colors.text },
+  phone: { fontSize: fontSize.large, fontFamily: fonts.semiBold, color: colors.text },
 });

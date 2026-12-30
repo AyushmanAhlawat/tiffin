@@ -11,7 +11,7 @@ import ScreenHeader from '../components/ScreenHeader';
 import TextField from '../components/TextField';
 import TextLink from '../components/TextLink';
 import { clearError, sendOtp } from '../store/authSlice';
-import { colors, fontSize, spacing } from '../theme';
+import { colors, fonts, fontSize, spacing } from '../theme';
 import { cleanEmail, cleanName, cleanPhone, getEmailError, getNameError, getPhoneError } from '../utils/validation';
 
 export default function RegisterScreen() {
@@ -98,6 +98,7 @@ export default function RegisterScreen() {
           )}
           <PhoneInput
             ref={phoneRef}
+            label="Mobile number"
             value={phone}
             onChange={(text) => changeField(setPhone, text)}
             onBlur={() => markTouched('phone')}
@@ -111,6 +112,7 @@ export default function RegisterScreen() {
 
           <PrimaryButton
             title="Create account"
+            icon="arrow-forward"
             onPress={handleCreate}
             disabled={!isFormValid}
             loading={status === 'sending'}
@@ -130,7 +132,7 @@ export default function RegisterScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   form: { padding: spacing.large, paddingTop: spacing.small, gap: spacing.medium },
-  intro: { fontSize: fontSize.body, color: colors.textLight },
+  intro: { fontSize: fontSize.body, fontFamily: fonts.regular, color: colors.text },
   switchRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center' },
-  switchText: { fontSize: fontSize.medium, color: colors.textLight },
+  switchText: { fontSize: fontSize.medium, fontFamily: fonts.regular, color: colors.text },
 });

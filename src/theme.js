@@ -1,51 +1,64 @@
 export const colors = {
-  primary: '#1F7A4D',
-  primaryPressed: '#155C39',
-  primaryLight: '#E6F2EB',
+  background: '#F5F0E8',
+  primary: '#526747',
+  accent: '#D95D39',
+  text: '#292820',
+  card: '#FFFFFF',
   onPrimary: '#FFFFFF',
-  text: '#1C1C1C',
-  textLight: '#5C5C5C',
-  border: '#D6D6D6',
-  background: '#FFFFFF',
-  surface: '#F5F6F4',
-  disabled: '#E4E4E4',
-  error: '#B3261E',
-  veg: '#1E8E3E',
-  nonVeg: '#A33A16',
-  tile1: '#FCE3C2',
-  tile2: '#DCEFD8',
-  tile3: '#F8D8D2',
-  tile4: '#FFF0C2',
-  tile5: '#EEDFCC',
-  tile6: '#DCE8F5',
+  subtle: '#E8E9DC',
+  border: '#E8E9DC',
+  textLight: '#77776C',
 };
 
-export const spacing = { tiny: 4, small: 8, medium: 16, large: 24 };
+export const fonts = {
+  regular: 'Poppins-Regular',
+  medium: 'Poppins-Medium',
+  semiBold: 'Poppins-SemiBold',
+  bold: 'Poppins-Bold',
+};
+
+export const spacing = { tiny: 4, small: 8, medium: 16, large: 24, extraLarge: 32 };
 
 export const fontSize = {
   small: 13,
   body: 15,
   medium: 16,
-  large: 18,
+  price: 19,
+  large: 19,
   heading: 22,
-  title: 32,
+  title: 28,
   otpDigit: 22,
   emojiSmall: 32,
-  emojiLogo: 48,
-  emojiLarge: 64,
+  emojiLarge: 56,
 };
 
-export const radius = { small: 6, medium: 12, large: 16, banner: 28, round: 999 };
+export const radius = { small: 8, medium: 16, large: 24, hero: 48, round: 999 };
+
+export const shadow = {
+  shadowColor: colors.text,
+  shadowOpacity: 0.08,
+  shadowRadius: 12,
+  shadowOffset: { width: 0, height: 4 },
+  elevation: 3,
+};
 
 export const sizes = {
   touch: 48,
+  tabBar: 76,
   button: 52,
+  icon: 22,
+  smallIcon: 16,
   otpBox: 56,
-  banner: 300,
-  logo: 88,
+  loginHero: 300,
   dishImage: 150,
+  popularCard: 156,
+  popularImage: 112,
+  foodColumn: 68,
+  foodImage: 60,
   thumbnail: 64,
   stepperWidth: 128,
+  addButton: 40,
   vegMark: 16,
   vegDot: 8,
+  avatar: 96,
 };

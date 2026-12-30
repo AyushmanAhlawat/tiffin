@@ -1,13 +1,12 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useSelector } from 'react-redux';
 import { selectItemCount, selectItemTotal } from '../store/cartSelectors';
-import { colors, fontSize, radius, sizes, spacing } from '../theme';
+import { colors, fonts, fontSize, radius, shadow, sizes, spacing } from '../theme';
 import { formatPrice } from '../utils/format';
 
 export default function CartBar() {
-  const insets = useSafeAreaInsets();
   const itemCount = useSelector(selectItemCount);
   const itemTotal = useSelector(selectItemTotal);
 
@@ -16,7 +15,7 @@ export default function CartBar() {
   const itemLabel = itemCount === 1 ? '1 item' : `${itemCount} items`;
 
   return (
-    <View style={[styles.wrapper, { paddingBottom: insets.bottom + spacing.small }]}>
+    <View style={styles.wrapper}>
       <Pressable
         onPress={() => router.push('/cart')}
         accessibilityRole="button"
@@ -27,26 +26,31 @@ export default function CartBar() {
           <Text style={styles.count}>{itemLabel}</Text>
           <Text style={styles.total}>{formatPrice(itemTotal)}</Text>
         </View>
-        <Text style={styles.action}>View cart ›</Text>
+        <View style={styles.action}>
+          <Text style={styles.actionText}>View cart</Text>
+          <Ionicons name="arrow-forward" size={sizes.icon} color={colors.onPrimary} />
+        </View>
       </Pressable>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  wrapper: { paddingHorizontal: spacing.medium, paddingTop: spacing.small, backgroundColor: colors.background },
+  wrapper: { paddingHorizontal: spacing.medium, paddingVertical: spacing.small },
   bar: {
     minHeight: sizes.button + spacing.small,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: spacing.medium,
+    paddingHorizontal: spacing.large,
     paddingVertical: spacing.small,
-    borderRadius: radius.medium,
+    borderRadius: radius.round,
     backgroundColor: colors.primary,
+    ...shadow,
   },
-  pressed: { backgroundColor: colors.primaryPressed },
-  count: { fontSize: fontSize.small, fontWeight: '600', color: colors.onPrimary },
-  total: { fontSize: fontSize.large, fontWeight: '700', color: colors.onPrimary },
-  action: { fontSize: fontSize.medium, fontWeight: '700', color: colors.onPrimary },
+  pressed: { opacity: 0.85 },
+  count: { fontSize: fontSize.small, fontFamily: fonts.medium, color: colors.onPrimary },
+  total: { fontSize: fontSize.large, fontFamily: fonts.bold, color: colors.onPrimary },
+  action: { flexDirection: 'row', alignItems: 'center', gap: spacing.small },
+  actionText: { fontSize: fontSize.medium, fontFamily: fonts.semiBold, color: colors.onPrimary },
 });

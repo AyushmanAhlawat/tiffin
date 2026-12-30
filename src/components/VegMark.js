@@ -1,8 +1,9 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { StyleSheet, View } from 'react-native';
 import { colors, radius, sizes } from '../theme';
 
 export default function VegMark({ isVeg }) {
-  const color = isVeg ? colors.veg : colors.nonVeg;
+  const color = isVeg ? colors.primary : colors.accent;
 
   return (
     <View
@@ -10,7 +11,11 @@ export default function VegMark({ isVeg }) {
       accessible
       accessibilityLabel={isVeg ? 'Vegetarian' : 'Non-vegetarian'}
     >
-      <View style={[styles.dot, { backgroundColor: color }]} />
+      {isVeg ? (
+        <View style={styles.dot} />
+      ) : (
+        <Ionicons name="triangle" size={sizes.vegDot + 2} color={colors.accent} />
+      )}
     </View>
   );
 }
@@ -20,9 +25,9 @@ const styles = StyleSheet.create({
     width: sizes.vegMark,
     height: sizes.vegMark,
     borderWidth: 1.5,
-    borderRadius: radius.small,
+    borderRadius: radius.small / 2,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  dot: { width: sizes.vegDot, height: sizes.vegDot, borderRadius: radius.round },
+  dot: { width: sizes.vegDot, height: sizes.vegDot, borderRadius: radius.round, backgroundColor: colors.primary },
 });

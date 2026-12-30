@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text } from 'react-native';
-import { colors, fontSize, sizes, spacing } from '../theme';
+import { colors, fonts, fontSize, sizes, spacing } from '../theme';
 
 export default function TextLink({ title, onPress, disabled = false }) {
   return (
@@ -20,6 +20,6 @@ export default function TextLink({ title, onPress, disabled = false }) {
 const styles = StyleSheet.create({
   link: { minHeight: sizes.touch, justifyContent: 'center', alignSelf: 'center', paddingHorizontal: spacing.small },
   pressed: { opacity: 0.6 },
-  title: { fontSize: fontSize.medium, fontWeight: '700', color: colors.primary, textAlign: 'center' },
-  titleDisabled: { color: colors.textLight },
+  title: { fontSize: fontSize.medium, fontFamily: fonts.semiBold, color: colors.primary, textAlign: 'center' },
+  titleDisabled: { color: colors.text, fontFamily: fonts.regular },
 });

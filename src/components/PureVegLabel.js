@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import VegMark from './VegMark';
-import { colors, fontSize, radius, spacing } from '../theme';
+import { colors, fonts, fontSize, radius, spacing } from '../theme';
 
 export default function PureVegLabel() {
   return (
@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.small,
     paddingVertical: spacing.tiny,
     borderRadius: radius.small,
-    backgroundColor: colors.primaryLight,
+    backgroundColor: colors.subtle,
   },
-  text: { fontSize: fontSize.small, fontWeight: '700', color: colors.primary },
+  text: { fontSize: fontSize.small, fontFamily: fonts.semiBold, color: colors.text },
 });

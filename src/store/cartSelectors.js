@@ -34,4 +34,4 @@ export function selectItemTotal(state) {
   return selectCartLines(state).reduce((sum, line) => sum + line.lineTotal, 0);
 }
 
-export const selectBill = createSelector([selectItemTotal], getBill);
+export const selectBill = createSelector([selectItemTotal], (itemTotal) => getBill(itemTotal, new Date()));

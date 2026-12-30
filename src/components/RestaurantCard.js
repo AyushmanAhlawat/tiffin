@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import DishImage from './DishImage';
 import PureVegLabel from './PureVegLabel';
 import RatingBadge from './RatingBadge';
-import { colors, fontSize, radius, spacing } from '../theme';
+import { colors, fonts, fontSize, radius, shadow, spacing } from '../theme';
 import { formatPrice } from '../utils/format';
 
 export default function RestaurantCard({ restaurant }) {
@@ -26,7 +26,7 @@ export default function RestaurantCard({ restaurant }) {
         </View>
         <Text style={styles.details}>{restaurant.cuisines.join(', ')}</Text>
         <Text style={styles.details}>
-          {restaurant.deliveryMinutes} min · {formatPrice(restaurant.priceForTwo)} for two
+          {restaurant.deliveryMinutes} min · {formatPrice(restaurant.priceForTwo)} for two · {restaurant.area}
         </Text>
         {restaurant.isPureVeg && <PureVegLabel />}
       </View>
@@ -40,13 +40,12 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.medium,
     gap: spacing.small,
     borderRadius: radius.large,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.background,
+    backgroundColor: colors.card,
+    ...shadow,
   },
-  pressed: { backgroundColor: colors.surface },
+  pressed: { opacity: 0.85 },
   info: { gap: spacing.tiny, paddingHorizontal: spacing.small },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.small },
-  name: { flex: 1, fontSize: fontSize.large, fontWeight: '700', color: colors.text },
-  details: { fontSize: fontSize.body, color: colors.textLight },
+  name: { flex: 1, fontSize: fontSize.large, fontFamily: fonts.semiBold, color: colors.text },
+  details: { fontSize: fontSize.body, fontFamily: fonts.regular, color: colors.textLight },
 });

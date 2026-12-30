@@ -1,6 +1,6 @@
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 import ErrorText from './ErrorText';
-import { colors, fontSize, radius, sizes, spacing } from '../theme';
+import { colors, fonts, fontSize, radius, sizes, spacing } from '../theme';
 
 export default function TextField({ label, error, ref, ...inputProps }) {
   return (
@@ -20,15 +20,17 @@ export default function TextField({ label, error, ref, ...inputProps }) {
 
 const styles = StyleSheet.create({
   field: { alignSelf: 'stretch', gap: spacing.tiny },
-  label: { fontSize: fontSize.small, fontWeight: '600', color: colors.text },
+  label: { fontSize: fontSize.small, fontFamily: fonts.medium, color: colors.text },
   input: {
     minHeight: sizes.button,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: colors.border,
-    borderRadius: radius.medium,
-    paddingHorizontal: spacing.medium,
+    borderRadius: radius.round,
+    paddingHorizontal: spacing.large,
     fontSize: fontSize.medium,
+    fontFamily: fonts.regular,
     color: colors.text,
+    backgroundColor: colors.card,
   },
-  inputError: { borderColor: colors.error },
+  inputError: { borderColor: colors.accent },
 });

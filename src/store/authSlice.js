@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { checkOtp, requestOtp } from '../api/authApi';
 import { emptyCart, loadCart } from './cartSlice';
+import { clearFavorites, loadFavorites } from './favoritesSlice';
 import { deleteSavedUser, readSavedUser, writeSavedUser } from './storage';
 
 function toFriendlyError(error) {
@@ -17,7 +18,10 @@ function isNotBusy(_, { getState }) {
 
 export const restoreSession = createAsyncThunk('auth/restoreSession', async (_, { dispatch }) => {
   const user = await readSavedUser();
-  if (user) await dispatch(loadCart());
+  if (user) {
+    await dispatch(loadCart());
+    await dispatch(loadFavorites());
+  }
   return user;
 });
 
@@ -50,6 +54,7 @@ export const verifyOtp = createAsyncThunk(
 export const logout = createAsyncThunk('auth/logout', async (_, { dispatch }) => {
   await deleteSavedUser();
   dispatch(emptyCart());
+  dispatch(clearFavorites());
 });
 
 const authSlice = createSlice({
